@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="糖糖小站">
+<title>糖糖的自律小站</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' style='stop-color:%234A90B8'/><stop offset='100%25' style='stop-color:%233D8B7E'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='url(%23bg)'/><text x='50' y='68' text-anchor='middle' font-size='52' font-weight='bold' fill='white' font-family='sans-serif'>🍬</text></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><defs><linearGradient id='bg2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' style='stop-color:%234A90B8'/><stop offset='100%25' style='stop-color:%233D8B7E'/></linearGradient></defs><rect width='200' height='200' rx='44' fill='url(%23bg2)'/><text x='100' y='136' text-anchor='middle' font-size='100' font-weight='bold' fill='white' font-family='sans-serif'>🍬</text></svg>">
+<meta name="theme-color" content="#4A90B8">
+<style>
+:root {
+  --bg: #eaf4f0;
+  --sidebar-bg: #1a2e3f;
+  --sidebar-active: #243b4f;
+  --sidebar-text: #8aadc4;
+  --sidebar-active-text: #fff;
+  --card-bg: #fff;
+  --text: #2c3e50;
+  --text-secondary: #7b9aaa;
+  --accent: #3d8b7e;
+  --accent-light: #d4f0e8;
+  --accent-blue: #4a90b8;
+  --accent-warm: #e07b54;
+  --accent-purple: #6b8fbf;
+  --accent-pink: #d4869c;
+  --accent-amber: #c4956a;
+  --border: #e0ebe5;
+  --shadow: 0 2px 16px rgba(61,139,126,0.08);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+
+  /* 蓝绿渐变色板 */
+  --grad-1: #3d8b7e;
+  --grad-2: #4a90b8;
+  --grad-3: #5ba0c8;
+  --grad-4: #6db5d4;
+  --grad-5: #2e7d6b;
+  --grad-6: #1b5e7a;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: var(--font);
+  background: linear-gradient(180deg, #e4f1ee 0%, #eaf4f0 30%, #e8f2f6 70%, #e4eff5 100%);
+  color: var(--text);
+  display: flex; height: 100vh; height: 100dvh; overflow: hidden;
+  -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+}
+
+/* 左侧导航 - 深蓝绿色调 */
+.sidebar {
+  width: 72px; min-width: 72px;
+  background: linear-gradient(180deg, #1a2e3f 0%, #1e3548 40%, #1a3042 100%);
+  display: flex; flex-direction: column; align-items: center;
+  padding: 20px 0; gap: 6px; z-index: 100; overflow-y: auto; -webkit-overflow-scrolling: touch;
+}
+.sidebar-logo {
+  width: 40px; height: 40px; border-radius: 12px;
+  background: linear-gradient(135deg, #3d8b7e, #4a90b8);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: #fff; margin-bottom: 12px; flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(61,139,126,0.3);
+}
+.nav-items { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; width: 100%; }
+.nav-item {
+  width: 56px; height: 56px; border-radius: 14px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.2s ease; color: var(--sidebar-text);
+  font-size: 11px; gap: 4px; position: relative; flex-shrink: 0;
+}
+.nav-item .nav-icon { font-size: 22px; line-height: 1; }
+.nav-item .nav-label { font-size: 9px; white-space: nowrap; text-align: center; line-height: 1.1; max-width: 52px; overflow: hidden; text-overflow: ellipsis; }
+.nav-item:active { transform: scale(0.92); background: rgba(255,255,255,0.06); }
+.nav-item.active {
+  background: linear-gradient(135deg, rgba(61,139,126,0.35), rgba(74,144,184,0.25));
+  color: var(--sidebar-active-text);
+}
+.nav-item.has-badge::after { content: ''; position: absolute; top: 8px; right: 10px; width: 7px; height: 7px; border-radius: 50%; background: #ff7b7b; }
+.nav-add {
+  width: 56px; height: 56px; border-radius: 14px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--sidebar-text); font-size: 11px; gap: 4px;
+  border: 1.5px dashed rgba(138,173,196,0.3); transition: all 0.2s ease; flex-shrink: 0;
+}
+.nav-add:active { background: rgba(255,255,255,0.06); }
+.nav-add .nav-icon { font-size: 20px; }
+.nav-add .nav-label { font-size: 9px; }
+.nav-edit {
+  width: 56px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--sidebar-text); font-size: 18px; opacity: 0.5; transition: all 0.2s ease; flex-shrink: 0; margin-top: 8px;
+}
+.nav-edit:active { opacity: 0.8; }
+
+/* 导航编辑浮层 */
+.nav-edit-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; display: none; align-items: flex-end; justify-content: center; }
+.nav-edit-overlay.show { display: flex; }
+.nav-edit-panel { background: #fff; border-radius: 20px 20px 0 0; width: 100%; max-height: 70vh; overflow-y: auto; padding: 20px; animation: slideUp 0.25s ease; }
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.nav-edit-panel h3 { font-size: 17px; text-align: center; margin-bottom: 16px; font-weight: 600; color: #2c3e50; }
+.nav-edit-list { display: flex; flex-direction: column; gap: 8px; }
+.nav-edit-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #f4f8f6; border-radius: 12px; }
+.nav-edit-item .drag-handle { font-size: 16px; color: #c4d5cc; cursor: grab; }
+.nav-edit-item .edit-icon { font-size: 20px; width: 32px; text-align: center; }
+.nav-edit-item .edit-label { flex: 1; font-size: 15px; border: none; background: transparent; outline: none; font-family: var(--font); color: var(--text); }
+.nav-edit-item .edit-label:focus { background: #fff; border-radius: 6px; padding: 4px 8px; margin: -4px -8px; }
+.nav-edit-item .edit-delete { width: 28px; height: 28px; border-radius: 50%; border: none; background: #ffebee; color: #e53935; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.nav-edit-panel .add-btn { width: 100%; padding: 12px; border-radius: 12px; border: 1.5px dashed #d0ddd5; background: transparent; font-size: 15px; color: #999; cursor: pointer; margin-top: 8px; font-family: var(--font); }
+.nav-edit-panel .save-btn { width: 100%; padding: 14px; border-radius: 12px; border: none; background: linear-gradient(135deg, var(--grad-1), var(--grad-2)); color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 16px; font-family: var(--font); }
+.nav-edit-panel .preset-section { margin-top: 16px; }
+.nav-edit-panel .preset-section h4 { font-size: 13px; color: #999; margin-bottom: 8px; font-weight: 500; }
+.nav-edit-panel .preset-chip { display: inline-block; padding: 6px 12px; border-radius: 20px; background: #eef5f2; font-size: 12px; color: #5a7d6e; cursor: pointer; margin: 0 6px 6px 0; transition: all 0.15s; }
+.nav-edit-panel .preset-chip:active { background: var(--accent-light); color: var(--accent); }
+.nav-edit-panel .preset-chip.added { background: var(--accent-light); color: var(--accent); pointer-events: none; }
+
+/* 主内容区 */
+.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+.header {
+  padding: 16px 20px 8px; flex-shrink: 0;
+  background: linear-gradient(180deg, rgba(228,241,238,0.95) 0%, rgba(232,242,246,0.8) 100%);
+}
+.header .greeting { font-size: 13px; color: var(--text-secondary); margin-bottom: 2px; }
+.header .page-title { font-size: 22px; font-weight: 700; color: #1a3a4a; }
+.header .intro-text { font-size: 12px; color: #8aa8b8; margin-top: 4px; line-height: 1.5; }
+.content { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 8px 16px 24px; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
+
+/* 模块卡片 - 蓝绿渐变边框 */
+.module-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 16px; margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(61,139,126,0.08);
+  transition: transform 0.15s ease;
+  position: relative;
+  overflow: hidden;
+}
+.module-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--grad-1), var(--grad-2), var(--grad-3));
+  opacity: 0.5; border-radius: 0;
+}
+.module-card:active { transform: scale(0.985); }
+.module-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.module-title-row { display: flex; align-items: center; gap: 8px; }
+.module-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center; font-size: 16px;
+}
+.module-title { font-size: 15px; font-weight: 600; color: #1a3a4a; }
+.module-status { font-size: 12px; padding: 4px 10px; border-radius: 20px; font-weight: 500; }
+.status-done { background: var(--accent-light); color: var(--accent); }
+.status-todo { background: #f0f4f2; color: #9ab5a8; }
+.module-body { font-size: 14px; line-height: 1.6; }
+.module-remark { font-size: 11px; color: #9ab5a8; margin-top: 6px; padding-top: 8px; border-top: 1px dashed #e0ebe5; line-height: 1.5; }
+
+/* 英语口语练习 */
+.speaking-card .speaking-timer-box {
+  text-align: center; padding: 12px; background: linear-gradient(135deg, #e4f0f8, #eaf4f8);
+  border-radius: var(--radius-sm); margin-bottom: 12px;
+}
+.speaking-card .speaking-timer {
+  font-size: 36px; font-weight: 700; font-variant-numeric: tabular-nums;
+  background: linear-gradient(135deg, var(--grad-1), var(--grad-2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; font-family: 'SF Mono', 'Menlo', 'Courier New', monospace;
+}
+.speaking-card .speaking-today-time {
+  font-size: 12px; color: var(--text-secondary); margin-top: 2px;
+}
+.speaking-card .speaking-today-time span { font-weight: 600; color: var(--accent); }
+.speaking-card .speaking-timer-btns { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
+.speaking-card .speaking-timer-btn {
+  padding: 10px 20px; border-radius: 20px; border: none; font-size: 14px; font-weight: 500;
+  cursor: pointer; font-family: var(--font); transition: all 0.15s;
+}
+.speaking-card .speaking-timer-btn.start { background: linear-gradient(135deg, var(--grad-1), var(--grad-2)); color: #fff; }
+.speaking-card .speaking-timer-btn.stop { background: #fce8e8; color: #d4756a; }
+.speaking-card .speaking-timer-btn:active { opacity: 0.8; }
+.speaking-card .speaking-week-stats { display: flex; gap: 4px; margin-top: 10px; justify-content: center; }
+.speaking-card .speaking-day-dot {
+  width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 10px; background: #eef4f0; color: #c4d5cc; font-weight: 500;
+}
+.speaking-card .speaking-day-dot.done { background: linear-gradient(135deg, var(--grad-1), var(--grad-2)); color: #fff; }
+
+/* 英语对话/导读 */
+.speaking-card .speaking-dialogue-box {
+  background: linear-gradient(135deg, #fafcfb, #f4f8f6); border-radius: var(--radius-sm);
+  padding: 14px; margin-top: 12px; border-left: 3px solid var(--accent-blue);
+}
+.speaking-card .speaking-dialogue-title {
+  font-size: 13px; font-weight: 600; color: var(--accent-blue); margin-bottom: 8px;
+}
+.speaking-card .speaking-dialogue-scene { font-size: 11px; color: #c4b88a; margin-bottom: 6px; font-style: italic; }
+.speaking-card .speaking-line { padding: 6px 0; font-size: 13px; line-height: 1.6; display: flex; gap: 8px; }
+.speaking-card .speaking-line .sp-role {
+  font-size: 10px; font-weight: 600; min-width: 44px; color: var(--accent); flex-shrink: 0;
+}
+.speaking-card .speaking-line .sp-text { color: var(--text); }
+.speaking-card .speaking-line .sp-translation { font-size: 11px; color: #9ab5a8; margin-top: 3px; line-height: 1.5; padding-left: 2px; border-left: 2px solid #d0e0d8; padding: 2px 0 2px 6px; }
+.speaking-card .speaking-line-clickable {
+  cursor: pointer; border-radius: 8px; padding: 6px 8px; margin: 0 -8px; transition: all 0.15s;
+  background: transparent; position: relative;
+}
+.speaking-card .speaking-line-clickable:active { background: rgba(74,144,184,0.08); }
+.speaking-card .speaking-line-clickable.speaking-active {
+  background: linear-gradient(135deg, rgba(61,139,126,0.12), rgba(74,144,184,0.12));
+  box-shadow: 0 0 0 1px var(--accent-blue); animation: speakPulse 1s ease-in-out infinite;
+}
+@keyframes speakPulse { 0%,100%{opacity:1;} 50%{opacity:0.6;} }
+.speaking-card .speaking-line-you .sp-role { color: #8a6fb8; }
+.speaking-card .speaking-line-you .sp-text { color: #5a4a7a; font-weight: 500; }
+.speaking-card .speaking-line-you { background: linear-gradient(135deg, rgba(138,111,184,0.06), rgba(108,143,191,0.06)); }
+.speaking-card .speaking-line .sp-play { margin-left: auto; font-size: 12px; opacity: 0.5; flex-shrink: 0; }
+.speaking-card .speaking-tip { font-size: 11px; color: var(--text-secondary); margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d0e0d8; }
+.speaking-card .speaking-record-btn {
+  width: 100%; padding: 12px; border-radius: 20px; border: none; font-size: 14px; font-weight: 500;
+  cursor: pointer; font-family: var(--font); margin-top: 10px;
+  background: linear-gradient(135deg, #e8f4f0, #dcece8); color: var(--accent);
+  transition: all 0.15s;
+}
+.speaking-card .speaking-record-btn:active { opacity: 0.8; }
+.speaking-card .speaking-history { margin-top: 12px; }
+.speaking-card .speaking-history-title { font-weight: 600; font-size: 13px; margin-bottom: 6px; color: #1a3a4a; }
+.speaking-card .speaking-history-item {
+  padding: 8px 10px; background: #f8faf9; border-radius: 10px; margin-bottom: 6px;
+  font-size: 12px; display: flex; justify-content: space-between; align-items: center;
+}
+.speaking-card .speaking-history-item .sh-date { color: var(--text-secondary); }
+.speaking-card .speaking-history-item .sh-minutes { font-weight: 600; color: var(--accent); }
+
+/* 早晨唤醒 */
+.wakeup-card .wakeup-section { margin-bottom: 12px; }
+.wakeup-card .wakeup-weather-row { display: flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #e4f0f8, #dce8f4); border-radius: var(--radius-sm); padding: 12px; }
+.wakeup-card .wakeup-weather-icon { font-size: 36px; }
+.wakeup-card .wakeup-weather-info { flex: 1; }
+.wakeup-card .wakeup-weather-city { font-size: 14px; font-weight: 600; color: #1a3a4a; }
+.wakeup-card .wakeup-weather-detail { font-size: 12px; color: var(--text-secondary); }
+.wakeup-card .wakeup-weather-temp { font-size: 28px; font-weight: 700; color: var(--accent-blue); }
+.wakeup-card .wakeup-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.wakeup-card .wakeup-info-item { background: #f8faf9; border-radius: 10px; padding: 10px; }
+.wakeup-card .wakeup-info-item .wi-label { font-size: 10px; color: var(--text-secondary); margin-bottom: 4px; }
+.wakeup-card .wakeup-info-item .wi-value { font-size: 13px; font-weight: 500; color: var(--text); line-height: 1.5; }
+.wakeup-card .wakeup-horoscope { background: linear-gradient(135deg, #f4e8f0, #f0e4f4); border-radius: var(--radius-sm); padding: 12px; margin-top: 8px; }
+.wakeup-card .wakeup-horoscope .wh-sign { font-size: 12px; font-weight: 600; color: #8a6fb8; }
+.wakeup-card .wakeup-horoscope .wh-text { font-size: 13px; color: var(--text); line-height: 1.6; margin-top: 4px; }
+.wakeup-card .wakeup-history { margin-top: 8px; }
+.wakeup-card .wakeup-history .wh-item { padding: 6px 0; font-size: 12px; color: var(--text); border-bottom: 1px solid #eef4f0; }
+.wakeup-card .wakeup-history .wh-item .wh-year { font-weight: 600; color: var(--accent); margin-right: 6px; }
+.wakeup-card .wakeup-loading { text-align: center; padding: 10px; font-size: 12px; color: #c4d5cc; }
+
+/* 生活小知识 */
+.lifetip-card .lifetip-box { background: linear-gradient(135deg, #fef9e8, #faf4e4); border-radius: var(--radius-sm); padding: 14px; border-left: 3px solid #c4956a; }
+.lifetip-card .lifetip-cat { display: inline-block; font-size: 10px; padding: 3px 8px; border-radius: 12px; background: #f8ece0; color: #c4956a; font-weight: 500; margin-bottom: 8px; }
+.lifetip-card .lifetip-title { font-size: 16px; font-weight: 600; color: #1a3a4a; margin-bottom: 6px; }
+.lifetip-card .lifetip-body { font-size: 13px; color: var(--text); line-height: 1.8; }
+.lifetip-card .lifetip-tip { font-size: 12px; color: var(--text-secondary); margin-top: 8px; padding-top: 8px; border-top: 1px dashed #e0d8c8; }
+
+/* 旅行推荐 */
+.travel-card .travel-hero { background: linear-gradient(135deg, #e0f0f4, #dce8f0); border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 12px; }
+.travel-card .travel-hero .th-img { width: 100%; height: 180px; object-fit: cover; display: block; }
+.travel-card .travel-hero .th-info { padding: 14px; }
+.travel-card .travel-hero .th-icon { font-size: 32px; text-align: center; margin-bottom: 2px; }
+.travel-card .travel-hero .th-name { font-size: 18px; font-weight: 700; color: #1a3a4a; text-align: center; }
+.travel-card .travel-hero .th-reason { font-size: 12px; color: var(--text-secondary); text-align: center; margin-top: 4px; font-style: italic; line-height: 1.5; }
+.travel-card .travel-detail { display: flex; gap: 8px; margin-bottom: 12px; }
+.travel-card .travel-detail .td-item { flex: 1; background: #f8faf9; border-radius: 10px; padding: 10px; text-align: center; }
+.travel-card .travel-detail .td-item .td-label { font-size: 10px; color: var(--text-secondary); }
+.travel-card .travel-detail .td-item .td-val { font-size: 13px; font-weight: 600; color: var(--text); margin-top: 2px; }
+.travel-card .travel-wish-btn { width: 100%; padding: 12px; border-radius: 20px; border: none; font-size: 14px; font-weight: 500; cursor: pointer; font-family: var(--font); background: linear-gradient(135deg, #e8f4f0, #dcece8); color: var(--accent); }
+.travel-card .travel-wish-btn:active { opacity: 0.8; }
+.travel-card .travel-wish-btn.wished { background: linear-gradient(135deg, var(--grad-1), var(--grad-5)); color: #fff; }
+.travel-card .travel-wish-list { margin-top: 10px; }
+.travel-card .travel-wish-item { padding: 8px 10px; background: #f8faf9; border-radius: 10px; margin-bottom: 6px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+.travel-card .travel-wish-item .tw-del { font-size: 12px; color: #c4d5cc; cursor: pointer; }
+
+/* 灵感记录 */
+.inspire-card .inspire-input-row { display: flex; gap: 8px; margin-bottom: 12px; }
+.inspire-card .inspire-input-row input { flex: 1; padding: 10px 14px; border-radius: 20px; border: 1.5px solid #dde4e8; font-size: 13px; font-family: var(--font); outline: none; background: #f8faf9; }
+.inspire-card .inspire-input-row input:focus { border-color: var(--accent); }
+.inspire-card .inspire-list { max-height: 300px; overflow-y: auto; }
+.inspire-card .inspire-item { padding: 10px 12px; background: #f8faf9; border-radius: 10px; margin-bottom: 8px; font-size: 13px; line-height: 1.6; display: flex; justify-content: space-between; align-items: flex-start; }
+.inspire-card .inspire-item .ii-text { flex: 1; color: var(--text); }
+.inspire-card .inspire-item .ii-date { font-size: 10px; color: #c4d5cc; margin-right: 8px; flex-shrink: 0; }
+.inspire-card .inspire-item .ii-del { font-size: 12px; color: #c4d5cc; cursor: pointer; flex-shrink: 0; margin-left: 8px; }
+
+/* 绿植培育 */
+.plant-card { text-align: center; }
+.plant-display { font-size: 64px; margin: 8px 0; animation: gentleSway 3s ease-in-out infinite; }
+@keyframes gentleSway { 0%,100%{transform:rotate(-2deg)} 50%{transform:rotate(2deg)} }
+.plant-card .plant-name { font-size: 14px; color: var(--text); font-weight: 500; }
+.plant-card .plant-stage { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+.plant-card .water-bar { height: 6px; background: #e0ebe5; border-radius: 3px; margin: 10px 0; overflow: hidden; }
+.plant-card .water-fill { height: 100%; background: linear-gradient(90deg, var(--grad-1), var(--grad-2)); border-radius: 3px; transition: width 0.5s ease; }
+.water-btn { display: inline-block; padding: 8px 20px; border-radius: 20px; background: linear-gradient(135deg, var(--grad-1), var(--grad-5)); color: #fff; font-size: 13px; border: none; cursor: pointer; font-family: var(--font); font-weight: 500; }
+.water-btn:active { opacity: 0.8; }
+.water-btn.done { background: var(--accent-light); color: var(--accent); }
+
+/* 按钮 */
+.check-btn { width: 100%; padding: 12px; border-radius: var(--radius-sm); border: none; font-size: 15px; font-weight: 600; cursor: pointer; font-family: var(--font); transition: all 0.2s ease; margin-top: 8px; }
+.check-btn.todo { background: linear-gradient(135deg, #e4f0ec, #e8f2f6); color: #8aa8b8; }
+.check-btn.done { background: var(--accent-light); color: var(--accent); }
+.check-btn:active { opacity: 0.8; transform: scale(0.98); }
+.btn-sm { padding: 8px 16px; border-radius: 20px; border: none; font-size: 13px; font-weight: 500; cursor: pointer; font-family: var(--font); }
+.btn-sm.primary { background: linear-gradient(135deg, var(--grad-1), var(--grad-2)); color: #fff; }
+.btn-sm.pink { background: linear-gradient(135deg, #d4869c, #c47088); color: #fff; }
+.btn-sm:active { opacity: 0.8; }
+
+/* 养生习惯 */
+.habit-list { display: flex; flex-direction: column; gap: 8px; }
+.habit-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #f4f8f6; border-radius: var(--radius-sm); cursor: pointer; transition: background 0.15s; }
+.habit-item:active { background: #eaf0ed; }
+.habit-check { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #c4d5cc; display: flex; align-items: center; justify-content: center; font-size: 12px; color: transparent; transition: all 0.2s; flex-shrink: 0; }
+.habit-check.checked { background: linear-gradient(135deg, var(--grad-1), var(--grad-5)); border-color: transparent; color: #fff; }
+.habit-label { font-size: 14px; flex: 1; }
+.habit-label.done { text-decoration: line-through; color: #bcccd5; }
+
+/* 早睡打卡 */
+.sleep-card .sleep-time { font-size: 36px; font-weight: 300; text-align: center; color: var(--accent-blue); margin: 8px 0; }
+.sleep-card .sleep-target { text-align: center; font-size: 12px; color: var(--text-secondary); }
+.sleep-card .sleep-streak { display: flex; justify-content: center; gap: 6px; margin: 10px 0; }
+.sleep-card .streak-dot { width: 10px; height: 10px; border-radius: 50%; background: #dde8e4; }
+.sleep-card .streak-dot.filled { background: linear-gradient(135deg, var(--grad-1), var(--grad-2)); }
+
+/* 爱豆宠物 - 卡通大头小玩偶 */
+.idol-card .idol-display { text-align: center; padding: 12px 0 4px; }
+.idol-card .idol-trio { display: flex; justify-content: center; gap: 14px; margin-bottom: 8px; }
+.idol-card .idol-member {
+  text-align: center; cursor: pointer; transition: transform 0.2s; position: relative;
+  display: flex; flex-direction: column; align-items: center;
+}
+.idol-card .idol-member:active { transform: scale(0.9); }
+
+/* 卡通玩偶容器 */
+.idol-card .idol-member .doll-wrapper {
+  position: relative; width: 72px; margin: 0 auto;
+}
+/* 卡通身体 */
+.idol-card .idol-member .doll-body {
+  width: 42px; height: 34px; border-radius: 50% 50% 40% 40%;
+  margin: -10px auto 0; position: relative; z-index: 0;
+  transition: all 0.2s;
+}
+.idol-card .idol-member:nth-child(1) .doll-body { background: linear-gradient(180deg, #5ba0c8, #4a90b8); }
+.idol-card .idol-member:nth-child(2) .doll-body { background: linear-gradient(180deg, #e890a8, #d4869c); }
+.idol-card .idol-member:nth-child(3) .doll-body { background: linear-gradient(180deg, #d4a87a, #c4956a); }
+/* 身体上的小领结/装饰 */
+.idol-card .idol-member .doll-body::after {
+  content: '🎀'; font-size: 10px; position: absolute; top: 2px; left: 50%;
+  transform: translateX(-50%); line-height: 1;
+}
+/* 卡通小脚 */
+.idol-card .idol-member .doll-feet {
+  display: flex; justify-content: center; gap: 6px; margin-top: -2px;
+}
+.idol-card .idol-member .doll-feet span {
+  width: 10px; height: 8px; border-radius: 50%;
+  display: inline-block;
+}
+.idol-card .idol-member:nth-child(1) .doll-feet span { background: #3a7fa8; }
+.idol-card .idol-member:nth-child(2) .doll-feet span { background: #c47088; }
+.idol-card .idol-member:nth-child(3) .doll-feet span { background: #b8855a; }
+
+/* 头像 - 大头圆框 + 卡通滤镜 */
+.idol-card .idol-member .member-avatar {
+  width: 60px; height: 60px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; margin: 0 auto;
+  animation: idolFloat 2.5s ease-in-out infinite;
+  transition: all 0.2s;
+  background-size: cover; background-position: center;
+  overflow: hidden; position: relative; z-index: 1;
+  /* 卡通边框 - 粗圆润 */
+  border: 4px solid #fff;
+  box-shadow:
+    0 0 0 3px var(--border-color, #4a90b8),
+    0 4px 12px rgba(0,0,0,0.12),
+    inset 0 0 0 1px rgba(255,255,255,0.3);
+}
+.idol-card .idol-member .member-avatar::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.3) 0%, transparent 50%);
+  pointer-events: none; z-index: 2;
+}
+/* 卡通滤镜 - 当有真实照片时叠加 */
+.idol-card .idol-member .member-avatar.has-photo {
+  /* 卡通化滤镜组合：提高饱和度 + 柔化 + 微对比度 */
+  filter:
+    saturate(1.35)
+    contrast(1.08)
+    brightness(1.05);
+  -webkit-filter:
+    saturate(1.35)
+    contrast(1.08)
+    brightness(1.05);
+}
+.idol-card .idol-member .member-avatar img {
+  width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+  filter:
+    saturate(1.35)
+    contrast(1.08)
+    brightness(1.05);
+  -webkit-filter:
+    saturate(1.35)
+    contrast(1.08)
+    brightness(1.05);
+}
+/* 卡通高光 */
+.idol-card .idol-member .member-avatar .cartoon-shine {
+  position: absolute; top: 8%; left: 15%; width: 20%; height: 20%;
+  background: radial-gradient(circle, rgba(255,255,255,0.7) 0%, transparent 70%);
+  border-radius: 50%; pointer-events: none; z-index: 3;
+}
+
+/* 各成员颜色 */
+.idol-card .idol-member:nth-child(1) .member-avatar { animation-delay: 0s; --border-color: #4a90b8; box-shadow: 0 0 0 3px #4a90b8, 0 4px 12px rgba(74,144,184,0.2), inset 0 0 0 1px rgba(255,255,255,0.3); }
+.idol-card .idol-member:nth-child(2) .member-avatar { animation-delay: 0.4s; --border-color: #d4869c; box-shadow: 0 0 0 3px #d4869c, 0 4px 12px rgba(212,134,156,0.2), inset 0 0 0 1px rgba(255,255,255,0.3); }
+.idol-card .idol-member:nth-child(3) .member-avatar { animation-delay: 0.8s; --border-color: #c4956a; box-shadow: 0 0 0 3px #c4956a, 0 4px 12px rgba(196,149,106,0.2), inset 0 0 0 1px rgba(255,255,255,0.3); }
+
+.idol-card .idol-member.active .member-avatar {
+  box-shadow: 0 0 20px rgba(74,144,184,0.45), 0 0 0 3px var(--accent);
+  transform: scale(1.1);
+}
+/* 活跃状态身体也放大 */
+.idol-card .idol-member.active .doll-body { transform: scale(1.05); }
+
+.idol-card .idol-member .member-name { font-size: 10px; color: var(--text-secondary); font-weight: 500; margin-top: 2px; }
+.idol-card .idol-member.active .member-name { color: var(--accent); font-weight: 600; }
+.idol-card .idol-member .member-star-line { font-size: 8px; color: #c4b88a; margin-top: 1px; font-style: italic; }
+.idol-card .idol-member.active .member-star-line { color: #d4a843; }
+.idol-card .idol-member .photo-date { font-size: 8px; color: #c4d5cc; margin-top: 1px; }
+@keyframes idolFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+.idol-card .idol-says-box {
+  background: linear-gradient(135deg, #e8f4f0, #eaf2f8);
+  border-radius: 12px; padding: 10px 14px; margin: 8px 0; text-align: center;
+  font-size: 13px; color: var(--accent); font-style: italic; min-height: 20px; line-height: 1.6;
+}
+.idol-card .whisper-input-row { display: flex; gap: 8px; margin-top: 8px; }
+.idol-card .whisper-input-row input { flex: 1; padding: 10px 14px; border-radius: 20px; border: 1.5px solid #dde4e8; font-size: 13px; font-family: var(--font); outline: none; background: #f8faf9; }
+.idol-card .whisper-input-row input:focus { border-color: var(--accent); }
+.idol-card .whisper-list { margin-top: 10px; max-height: 140px; overflow-y: auto; }
+.idol-card .whisper-item { padding: 8px 10px; background: #f8faf9; border-radius: 10px; margin-bottom: 6px; font-size: 13px; display: flex; justify-content: space-between; align-items: flex-start; }
+.idol-card .whisper-item .w-date { font-size: 10px; color: #c4d5cc; flex-shrink: 0; margin-left: 8px; }
+.idol-card .whisper-item .w-del { font-size: 12px; color: #e57373; cursor: pointer; margin-left: 6px; flex-shrink: 0; }
+.idol-card .material-grid { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.idol-card .material-add { width: 60px; height: 60px; border-radius: 10px; border: 1.5px dashed #d0ddd5; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #c4d5cc; cursor: pointer; background: #f8faf9; }
+.idol-card .material-item { width: 60px; height: 60px; border-radius: 10px; background: #f8faf9; display: flex; align-items: center; justify-content: center; font-size: 28px; position: relative; cursor: pointer; }
+.idol-card .material-item .m-del { position: absolute; top: -4px; right: -4px; width: 16px; height: 16px; border-radius: 50%; background: #e57373; color: #fff; font-size: 10px; display: none; align-items: center; justify-content: center; }
+.idol-card .material-item:active .m-del { display: flex; }
+.idol-card .idol-quotes { margin-top: 10px; }
+.idol-card .idol-quote-item { padding: 8px 10px; background: #f4f8f6; border-radius: 8px; margin-bottom: 6px; font-size: 13px; color: var(--accent); line-height: 1.5; }
+/* 微博动态 */
+.idol-card .idol-weibo-list { margin-bottom: 4px; }
+.idol-card .idol-weibo-item { background: linear-gradient(135deg, #fafbfc, #f5f8fa); border-radius: 12px; padding: 12px; margin-bottom: 8px; border-left: 3px solid #e0d4f0; }
+.idol-card .idol-weibo-item .iwi-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+.idol-card .idol-weibo-item .iwi-name { font-size: 12px; font-weight: 600; color: #5a4a7a; }
+.idol-card .idol-weibo-item .iwi-date { font-size: 10px; color: #c4d5cc; }
+.idol-card .idol-weibo-item .iwi-source { font-size: 10px; color: #d4c8b0; margin-left: auto; }
+.idol-card .idol-weibo-item .iwi-text { font-size: 13px; color: var(--text); line-height: 1.6; word-break: break-word; }
+
+/* 爱豆弹出互动 */
+.idol-popup-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 400; display: none; align-items: center; justify-content: center; }
+.idol-popup-overlay.show { display: flex; }
+.idol-popup {
+  background: #fff; border-radius: 20px; width: 300px; padding: 24px 20px 20px; text-align: center;
+  animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1px solid rgba(61,139,126,0.1);
+}
+@keyframes popIn { 0% { transform: scale(0.7); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.idol-popup .popup-avatar {
+  width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 8px;
+  background-size: cover; background-position: center;
+  border: 4px solid #fff;
+  box-shadow: 0 0 0 3px var(--accent), 0 4px 16px rgba(61,139,126,0.2), inset 0 0 0 1px rgba(255,255,255,0.3);
+  position: relative; overflow: hidden;
+}
+.idol-popup .popup-avatar::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.3) 0%, transparent 50%);
+  pointer-events: none;
+}
+.idol-popup .popup-avatar.emoji-mode { font-size: 60px; display: flex; align-items: center; justify-content: center; animation: idolFloat 2.5s ease-in-out infinite; }
+.idol-popup .popup-avatar.has-photo {
+  filter: saturate(1.35) contrast(1.08) brightness(1.05);
+  -webkit-filter: saturate(1.35) contrast(1.08) brightness(1.05);
+}
+/* 弹窗玩偶身体 */
+.idol-popup .popup-doll-body {
+  width: 48px; height: 38px; border-radius: 50% 50% 40% 40%;
+  background: linear-gradient(180deg, var(--grad-2), var(--grad-1));
+  margin: -8px auto 0; position: relative;
+}
+.idol-popup .popup-doll-body::after { content: '🎀'; font-size: 11px; position: absolute; top: 4px; left: 50%; transform: translateX(-50%); }
+.idol-popup .popup-doll-feet { display: flex; justify-content: center; gap: 6px; margin-top: -1px; }
+.idol-popup .popup-doll-feet span { width: 12px; height: 9px; border-radius: 50%; background: var(--grad-5); display: inline-block; }
+.idol-popup .popup-name { font-size: 16px; font-weight: 700; margin: 6px 0; color: #1a3a4a; }
+.idol-popup .popup-says { font-size: 14px; color: var(--accent); font-style: italic; margin: 8px 0 16px; line-height: 1.6; }
+.idol-popup .popup-actions { display: flex; gap: 10px; justify-content: center; }
+.idol-popup .popup-btn { padding: 10px 20px; border-radius: 20px; border: none; font-size: 14px; font-weight: 500; cursor: pointer; font-family: var(--font); }
+.idol-popup .popup-btn.chat { background: linear-gradient(135deg, var(--grad-1), var(--grad-2)); color: #fff; }
+.idol-popup .popup-btn.close { background: #f0f4f2; color: #8aa8b8; }
+
+/* 碎念日志 */
+.journal-card .journal-input { width: 100%; padding: 12px; border-radius: var(--radius-sm); border: 1.5px solid #dde8e4; font-size: 14px; font-family: var(--font); outline: none; resize: vertical; min-height: 80px; line-height: 1.6; background: #fafcfb; }
+.journal-card .journal-input:focus { border-color: var(--accent); }
+.journal-card .journal-mood { display: flex; gap: 6px; margin: 8px 0; flex-wrap: wrap; }
+.journal-card .mood-btn { padding: 6px 12px; border-radius: 20px; border: 1.5px solid #dde8e4; background: #fff; font-size: 16px; cursor: pointer; transition: all 0.15s; }
+.journal-card .mood-btn.selected { border-color: var(--accent); background: #e8f4f0; transform: scale(1.1); }
+.journal-card .journal-history { margin-top: 12px; }
+.journal-card .journal-entry { padding: 10px 12px; background: #f8faf9; border-radius: 10px; margin-bottom: 8px; }
+.journal-card .journal-entry .j-date { font-size: 11px; color: #c4d5cc; }
+.journal-card .journal-entry .j-mood { font-size: 18px; margin-right: 4px; }
+.journal-card .journal-entry .j-text { font-size: 13px; line-height: 1.6; margin-top: 4px; color: var(--text); }
+.journal-card .journal-entry .j-del { font-size: 12px; color: #c4d5cc; float: right; cursor: pointer; }
+
+/* 首页卡片 */
+.home-grid-card {
+  background: #fff; border-radius: var(--radius); padding: 14px; cursor: pointer;
+  box-shadow: var(--shadow); border: 1px solid rgba(61,139,126,0.06);
+  transition: all 0.2s ease; position: relative; overflow: hidden;
+}
+.home-grid-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--grad-1), var(--grad-2));
+  opacity: 0.4;
+}
+.home-grid-card:active { transform: scale(0.96); background: #f8fcf9; }
+
+/* 空状态 / Toast / Dialog */
+.empty-state { text-align: center; padding: 40px 20px; color: #c4d5cc; }
+.empty-state .empty-icon { font-size: 48px; margin-bottom: 12px; }
+.empty-state .empty-text { font-size: 14px; }
+.toast { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%) scale(0.8); background: rgba(26,46,63,0.88); color: #fff; padding: 10px 24px; border-radius: 20px; font-size: 14px; z-index: 999; pointer-events: none; opacity: 0; transition: all 0.25s ease; }
+.toast.show { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+.dialog-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 300; display: none; align-items: center; justify-content: center; }
+.dialog-overlay.show { display: flex; }
+.dialog-box { background: #fff; border-radius: 16px; padding: 24px 20px 20px; width: 280px; text-align: center; }
+.dialog-box .dialog-title { font-size: 16px; font-weight: 600; margin-bottom: 8px; color: #1a3a4a; }
+.dialog-box .dialog-msg { font-size: 14px; color: var(--text-secondary); margin-bottom: 20px; }
+.dialog-box .dialog-btns { display: flex; gap: 10px; }
+.dialog-box .dialog-btn { flex: 1; padding: 10px; border-radius: 10px; border: none; font-size: 14px; font-weight: 500; cursor: pointer; font-family: var(--font); }
+.dialog-box .dialog-btn.cancel { background: #f0f4f2; color: #7b9aaa; }
+.dialog-box .dialog-btn.confirm { background: #e57373; color: #fff; }
+
+/* 加载中 */
+.idol-loading { text-align: center; padding: 8px; font-size: 11px; color: #c4d5cc; }
+
+@media (max-width: 360px) {
+  .sidebar { width: 60px; min-width: 60px; }
+  .nav-item { width: 46px; height: 46px; font-size: 10px; }
+  .nav-item .nav-icon { font-size: 18px; }
+  .nav-item .nav-label { font-size: 8px; max-width: 42px; }
+  .header .page-title { font-size: 19px; }
+}
+@media (min-width: 414px) { .sidebar { width: 76px; min-width: 76px; } }
+</style>
+</head>
+<body>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">🌱</div>
+  <div class="nav-items" id="navItems"></div>
+  <div class="nav-add" id="navAdd" title="添加菜单">
+    <span class="nav-icon">＋</span>
+    <span class="nav-label">拓展</span>
+  </div>
+  <div class="nav-edit" id="navEdit" title="编辑菜单">⚙</div>
+</nav>
+
+<main class="main">
+  <div class="header">
+    <div class="greeting" id="greeting"></div>
+    <div class="page-title" id="pageTitle">工作台</div>
+    <div class="intro-text" id="introText"></div>
+  </div>
+  <div class="content" id="content"></div>
+</main>
+
+<div class="nav-edit-overlay" id="navEditOverlay">
+  <div class="nav-edit-panel">
+    <h3>编辑导航菜单</h3>
+    <div class="nav-edit-list" id="navEditList"></div>
+    <button class="add-btn" id="navEditAdd">＋ 新增菜单</button>
+    <div class="preset-section">
+      <h4>📋 备选拓展菜单（点击快速添加）</h4>
+      <div id="presetChips"></div>
+    </div>
+    <button class="save-btn" id="navEditSave">保存</button>
+  </div>
+</div>
+
+<div class="idol-popup-overlay" id="idolPopupOverlay">
+  <div class="idol-popup">
+    <div class="popup-avatar emoji-mode" id="popupAvatar"></div>
+    <div class="popup-doll-body" id="popupDollBody"></div>
+    <div class="popup-doll-feet" id="popupDollFeet"><span></span><span></span></div>
+    <div class="popup-name" id="popupName"></div>
+    <div class="popup-says" id="popupSays"></div>
+    <div class="popup-actions">
+      <button class="popup-btn chat" id="popupChatBtn">💬 去看看</button>
+      <button class="popup-btn close" id="popupCloseBtn">稍后</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="dialog-overlay" id="dialogOverlay">
+  <div class="dialog-box">
+    <div class="dialog-title" id="dialogTitle"></div>
+    <div class="dialog-msg" id="dialogMsg"></div>
+    <div class="dialog-btns">
+      <button class="dialog-btn cancel" id="dialogCancel">取消</button>
+      <button class="dialog-btn confirm" id="dialogConfirm">确认</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== 数据引擎 ====================
+const STORAGE_KEY = 'wb_v2_teal';
+const NAV_STORAGE_KEY = 'wb_nav_v2_teal';
+
+const DEFAULT_DATA = {
+  speaking: { records: {}, timerRunning: false, timerStart: null, timerElapsed: 0 },
+  wakeup: {},
+  lifetip: {},
+  plant: { stage: 1, waterCount: 0, lastWater: '', streak: 0 },
+  habits: [
+    { id: 'water', label: '喝足8杯水', done: false },
+    { id: 'stretch', label: '拉伸5分钟', done: false },
+    { id: 'eye', label: '远眺放松眼睛', done: false },
+    { id: 'posture', label: '保持正确坐姿', done: false },
+  ],
+  sleep: { target: '23:00', records: {}, streak: 0 },
+  idol: { whispers: [], materials: [], quotes: [], activeMember: 0, saysIdx: 0, lastPopup: '', photos: {} },
+  journal: { entries: {} },
+  travel: { wishes: [] },
+  inspire: { notes: [] },
+};
+
+const DEFAULT_NAV = [
+  { id: 'home', label: '工作台', icon: '🏠', builtin: true },
+  { id: 'wakeup', label: '唤醒服务', icon: '✨', builtin: true },
+  { id: 'plant', label: '绿植培育', icon: '🌱', builtin: true },
+  { id: 'speaking', label: '口语练习', icon: '🗣️', builtin: true },
+  { id: 'idol', label: '爱豆宠物', icon: '🎀', builtin: true },
+  { id: 'travel', label: '旅行推荐', icon: '⛺', builtin: true },
+  { id: 'inspire', label: '灵感记录', icon: '✍️', builtin: true },
+];
+
+const PRESET_MENUS = [
+  { id: 'reading', label: '阅读打卡', icon: '📚', desc: '记录每日阅读页数与进度' },
+  { id: 'speaking', label: '英语口语', icon: '🗣️', desc: '每日口语话题练习打卡' },
+];
+
+const INTRO_TEXT = '专属个人自律生活小站，左侧纵向陈列全部生活模块。早晨唤醒服务查看天气节气与运势；每日英语口语练习提升表达能力；积累生活小知识；坚持绿植培育、养生习惯与早睡打卡。爱豆宠物每日互动陪伴，随手记录心情碎念、旅行愿望与灵感好句。纯生活，无工作，轻松自律每一天。';
+
+const MODULE_REMARKS = {
+  wakeup: '查看当日天气、节气提醒、天蝎座运势与历史上的今天，开启元气满满的一天。',
+  speaking: '每天10分钟英语口语练习，内置英语对话导读内容，可计时打卡、累计每日时长，提升口语与听力。',
+  lifetip: '每日一条实用生活小知识，涵盖家居妙招、健康常识、饮食技巧等，让生活更轻松。',
+  plant: '线上养护虚拟植物，每日浇水打卡，8个成长阶段，契合喜水木喜好，静心解压。',
+  habits: '记录简单养生小事：拉伸、多喝水、远眺放松、保持正确坐姿，每日勾选完成。',
+  sleep: '设定目标就寝时间，每日记录入睡时间，追踪连续天数，督促规律作息。',
+  idol: '张桂源✨、杨博文🌟、陈奕恒💫 三位TF家族练习生每日陪伴，可查看最新微博动态、碎碎念、存放素材与语录。',
+  journal: '选择心情表情+简短文字记录当日感受，无需长篇大论，长期观察自身情绪变化。',
+  travel: '每日推荐一个小众旅行目的地，冷门但绝美，远离人潮。含推荐理由与最佳季节，可收藏想去的地方。',
+  inspire: '随手记录灵感、新词汇、好词好句，不让任何一个闪念溜走。',
+};
+
+function loadData() { try { const r = localStorage.getItem(STORAGE_KEY); return r ? JSON.parse(r) : JSON.parse(JSON.stringify(DEFAULT_DATA)); } catch { return JSON.parse(JSON.stringify(DEFAULT_DATA)); } }
+function saveData(d) { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }
+function loadNav() {
+  try {
+    const r = localStorage.getItem(NAV_STORAGE_KEY);
+    let nav = r ? JSON.parse(r) : JSON.parse(JSON.stringify(DEFAULT_NAV));
+    // 迁移：移除已废弃的旧菜单
+    const before = nav.length;
+    nav = nav.filter(n => !['quote','news','vocab','tcm','sleep','journal','lifetip','habits'].includes(n.id));
+    if (nav.length !== before) { saveNav(nav); }
+    return nav;
+  } catch {
+    return JSON.parse(JSON.stringify(DEFAULT_NAV));
+  }
+}
+function saveNav(n) { localStorage.setItem(NAV_STORAGE_KEY, JSON.stringify(n)); }
+
+let appData = loadData();
+let navConfig = loadNav();
+let currentPage = 'wakeup';
+let idolPhotosCache = {}; // { uid: [url1, url2, ...] }
+
+// 清除旧照片缓存，强制使用本地照片池
+appData.idol.photos = {};
+saveData(appData);
+
+function today() { return new Date().toISOString().split('T')[0]; }
+function now() { return new Date(); }
+
+function showToast(msg) {
+  const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._timeout); t._timeout = setTimeout(() => t.classList.remove('show'), 1800);
+}
+function showDialog(title, msg, onConfirm) {
+  document.getElementById('dialogTitle').textContent = title;
+  document.getElementById('dialogMsg').textContent = msg;
+  document.getElementById('dialogOverlay').classList.add('show');
+  const cfm = document.getElementById('dialogConfirm'), can = document.getElementById('dialogCancel'), ov = document.getElementById('dialogOverlay');
+  function close() { ov.classList.remove('show'); cleanup(); }
+  function cleanup() { cfm.removeEventListener('click', handler); can.removeEventListener('click', close); ov.removeEventListener('click', oc); }
+  function handler() { onConfirm(); close(); }
+  function oc(e) { if (e.target === ov) close(); }
+  cfm.addEventListener('click', handler); can.addEventListener('click', close); ov.addEventListener('click', oc);
+}
+function getGreeting() {
+  const h = now().getHours();
+  if (h < 6) return '夜深了，注意休息 🌙'; if (h < 9) return '早上好，开启元气一天 ☀️';
+  if (h < 12) return '上午好，专注当下 💪'; if (h < 14) return '中午好，别忘了午休 😴';
+  if (h < 18) return '下午好，保持节奏 🍵'; if (h < 22) return '晚上好，放松一下 🌆';
+  return '夜深了，注意休息 🌙';
+}
+
+// ==================== 微博头像抓取 ====================
+const IDOL_WEIBO = [
+  { name: '张桂源', nameEn: 'Gui', emoji: '✨', uid: '6381229939', color: '#4a90b8', says: [
+    '今天练舞了吗？加油！💪','桂源在这里，陪你度过每一天～','累了就休息一下，我会等你 ✨',
+    '你是最棒的！相信自己！🌟','今天也要元气满满哦！','不管多远，我们一起走！🐉',
+  ],
+  weibo: [
+    { date: '2026-07-27', text: '拖拉机舞练习中🚜💨 今天又学会一个新动作，开心！大家周末愉快～', source: '微博' },
+    { date: '2026-07-16', text: '夏日运动会来咯！和兄弟们一起在赛场上挥洒汗水的感觉太好了🔥 #2026TF家族运动会', source: '微博' },
+    { date: '2026-07-10', text: '排练结束，窗外的晚霞太美了🌅 分享给你们～', source: '微博' },
+  ]},
+  { name: '杨博文', nameEn: 'Little Sheep', emoji: '🌟', uid: '7112722568', color: '#d4869c', says: [
+    '博文来啦～今天开心吗？💕','记得照顾好自己哦，我会担心的～','你的努力我都看在眼里！🌸',
+    '偶尔偷懒也没关系，明天继续就好～','最喜欢看到你笑的样子了！😊','一起加油，未来可期！🦊',
+  ],
+  weibo: [
+    { date: '2026-07-26', text: '新编舞太难了，练到凌晨三点😭 但是越难越要拿下！明天继续冲！', source: '微博' },
+    { date: '2026-07-16', text: '夏日运动会摔跤环节太刺激了😂 桂源力气真大，下次我要赢回来！', source: '微博' },
+    { date: '2026-07-01', text: '生日快乐博文！🎂 16岁了，新的一年要更加努力，不辜负大家的期待～', source: '微博' },
+  ]},
+  { name: '陈奕恒', nameEn: 'Jonathan', emoji: '💫', uid: '6320179782', color: '#c4956a', says: [
+    '奕恒报到！今天也要努力呀！🔥','有什么心事都可以跟我说哦～','舞台上的梦想，我们一起追！🎤',
+    '你是独一无二的存在！💎','每一天都是新的开始！🌈','永远相信美好的事情即将发生！🐯',
+  ],
+  weibo: [
+    { date: '2026-07-27', text: '拖拉机舞挑战成功✅ 努力了这么久终于完美呈现了！谢谢大家的支持💪', source: '微博' },
+    { date: '2026-07-20', text: '暑期集训每天都在突破自己，虽然累但很充实！《突围2·破局》见～', source: '微博' },
+    { date: '2026-07-16', text: '夏日运动会合照📸 和队友们在一起是最开心的事！', source: '微博' },
+  ]},
+];
+
+// 通过微博API获取用户最近微博中的图片
+// 优先尝试CORS代理获取最新照片，失败则回退到本地照片池
+// 照片池来源：用户上传的真实照片
+const IDOL_PHOTO_POOL = {
+  '6381229939': ['/idol-photos/zhangguiyuan.jpg'],
+  '7112722568': ['/idol-photos/yangbowen.jpg'],
+  '6320179782': ['/idol-photos/chenyiheng.jpg'],
+};
+
+async function fetchWeiboPhotos(uid) {
+  // 尝试通过CORS代理获取最新照片
+  const apiUrl = `https://m.weibo.cn/api/container/getIndex?type=uid&value=${uid}&containerid=107603${uid}`;
+  try {
+    const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(apiUrl)}`;
+    const resp = await fetch(proxyUrl);
+    if (resp.ok) {
+      const data = await resp.json();
+      if (data.ok === 1 && data.data && data.data.cards) {
+        const photos = [];
+        for (const card of data.data.cards) {
+          if (card.card_type !== 9) continue;
+          const mblog = card.mblog;
+          if (!mblog || !mblog.pics) continue;
+          for (const pic of mblog.pics) {
+            if (pic.url && !pic.url.includes('livephoto')) photos.push(pic.large?.url || pic.url);
+          }
+          if (photos.length >= 10) break;
+        }
+        if (photos.length > 0) return photos;
+      }
+    }
+  } catch(e) { /* 代理失败 */ }
+  // 回退：使用本地照片池
+  return IDOL_PHOTO_POOL[uid] || [];
+}
+
+// 获取当天应该使用的照片（基于日期种子）
+function getDailyPhoto(photos, memberIdx) {
+  if (!photos || photos.length === 0) return null;
+  const d = today();
+  const seed = parseInt(d.replace(/-/g, '')) + memberIdx;
+  return photos[seed % photos.length];
+}
+
+// 初始化/刷新所有爱豆照片
+async function refreshAllIdolPhotos(force = false) {
+  const d = today();
+  
+  // 清除旧缓存，确保使用最新照片池
+  if (force) {
+    idolPhotosCache = {};
+    appData.idol.photos = {};
+  }
+  
+  // 检查缓存：日期相同且有实际照片数据
+  if (!force && appData.idol.photos && appData.idol.photos._date === d) {
+    let hasValidCache = true;
+    IDOL_WEIBO.forEach((m, i) => {
+      const key = 'member_' + i;
+      const cached = appData.idol.photos[key];
+      if (cached && cached.length > 0) {
+        idolPhotosCache[m.uid] = cached;
+      } else {
+        hasValidCache = false;
+      }
+    });
+    if (hasValidCache) return; // 有效的完整缓存，直接使用
+  }
+
+  // 立即用本地照片池填充（确保有照片显示）
+  IDOL_WEIBO.forEach(m => {
+    const poolPhotos = IDOL_PHOTO_POOL[m.uid];
+    if (poolPhotos && poolPhotos.length > 0) {
+      idolPhotosCache[m.uid] = [...poolPhotos];
+    }
+  });
+  
+  // 立即保存并渲染
+  const photoData = { _date: d };
+  IDOL_WEIBO.forEach((m, i) => {
+    photoData['member_' + i] = idolPhotosCache[m.uid] || [];
+  });
+  appData.idol.photos = photoData;
+  saveData(appData);
+  if (currentPage === 'idol' || currentPage === 'home') renderPage(currentPage);
+
+  // 后台尝试通过CORS代理获取最新照片
+  try {
+    const results = await Promise.allSettled(
+      IDOL_WEIBO.map(m => fetchWeiboPhotos(m.uid))
+    );
+    let hasUpdate = false;
+    results.forEach((r, i) => {
+      const photos = (r.status === 'fulfilled' && r.value.length > 0) ? r.value : IDOL_PHOTO_POOL[IDOL_WEIBO[i].uid] || [];
+      if (r.status === 'fulfilled' && r.value.length > 0) hasUpdate = true;
+      idolPhotosCache[IDOL_WEIBO[i].uid] = photos;
+      photoData['member_' + i] = photos;
+    });
+    appData.idol.photos = photoData;
+    saveData(appData);
+    if (hasUpdate && (currentPage === 'idol' || currentPage === 'home')) renderPage(currentPage);
+  } catch(e) {}
+}
+
+// 获取成员头像URL
+function getMemberPhotoUrl(memberIdx) {
+  const m = IDOL_WEIBO[memberIdx];
+  const photos = idolPhotosCache[m.uid];
+  if (photos && photos.length > 0) {
+    return getDailyPhoto(photos, memberIdx);
+  }
+  return null;
+}
+
+// 生成卡通大头玩偶HTML
+function renderMemberAvatar(memberIdx, size) {
+  const m = IDOL_WEIBO[memberIdx];
+  const photoUrl = getMemberPhotoUrl(memberIdx);
+  let avatarHtml;
+  if (photoUrl) {
+    avatarHtml = `<div class="member-avatar has-photo" style="background-image:url('${photoUrl}');width:${size}px;height:${size}px;"><div class="cartoon-shine"></div></div>`;
+  } else {
+    avatarHtml = `<div class="member-avatar" style="background:${m.color}22;width:${size}px;height:${size}px;font-size:${size*0.45}px;display:flex;align-items:center;justify-content:center;">${m.emoji}<div class="cartoon-shine"></div></div>`;
+  }
+  return `<div class="doll-wrapper">${avatarHtml}<div class="doll-body"></div><div class="doll-feet"><span></span><span></span></div></div>`;
+}
+
+// ==================== 1-9 业务逻辑（同前） ====================
+// ==================== 英语口语练习 ====================
+const SPEAKING_DIALOGUES = [
+  {
+    scene: '☕ 咖啡店点单 · At a Coffee Shop',
+    lines: [
+      { role: 'Barista', text: 'Good morning! What can I get for you today?' },
+      { role: 'You', text: 'I\'d like a medium latte and a blueberry muffin, please.' },
+      { role: 'Barista', text: 'Sure! Would you like that hot or iced?' },
+      { role: 'You', text: 'Hot, please. And could I have oat milk instead of regular milk?' },
+      { role: 'Barista', text: 'Of course! That\'ll be $7.50. Will that be for here or to go?' },
+      { role: 'You', text: 'To go, please. Here\'s my card.' },
+    ],
+    tip: '💡 口语要点：medium size（中杯）、oat milk（燕麦奶）、for here / to go（堂食/外带）',
+  },
+  {
+    scene: '🏨 酒店入住 · Checking into a Hotel',
+    lines: [
+      { role: 'Receptionist', text: 'Welcome to the Grand Hotel. Do you have a reservation?' },
+      { role: 'You', text: 'Yes, I booked a single room for three nights under the name Wang.' },
+      { role: 'Receptionist', text: 'Let me check... I found your booking. Room 1208 on the 12th floor.' },
+      { role: 'You', text: 'Great, thank you. What time is breakfast served?' },
+      { role: 'Receptionist', text: 'Breakfast is from 6:30 to 10:00 AM on the second floor.' },
+      { role: 'You', text: 'Perfect. Could I also get a wake-up call at 7 AM tomorrow?' },
+    ],
+    tip: '💡 口语要点：reservation（预订）、wake-up call（叫醒服务）、under the name（以…名字预订）',
+  },
+  {
+    scene: '🛍️ 购物退货 · Returning an Item',
+    lines: [
+      { role: 'Shop Assistant', text: 'Hi there, how can I help you?' },
+      { role: 'You', text: 'I bought this sweater last week, but it\'s a bit too small. Can I exchange it?' },
+      { role: 'Shop Assistant', text: 'Do you have the receipt with you?' },
+      { role: 'You', text: 'Yes, here it is. I\'d like to get a medium size instead.' },
+      { role: 'Shop Assistant', text: 'Let me check if we have that in stock... Yes, we do! Here you go.' },
+      { role: 'You', text: 'Thank you so much! I appreciate your help.' },
+    ],
+    tip: '💡 口语要点：exchange（换货）、receipt（收据）、in stock（有库存）、appreciate（感谢）',
+  },
+  {
+    scene: '✈️ 机场登机 · At the Airport',
+    lines: [
+      { role: 'Check-in Agent', text: 'Good afternoon. May I see your passport and ticket, please?' },
+      { role: 'You', text: 'Here you go. I\'m flying to London today.' },
+      { role: 'Check-in Agent', text: 'Would you prefer a window seat or an aisle seat?' },
+      { role: 'You', text: 'A window seat, please. And I have one suitcase to check in.' },
+      { role: 'Check-in Agent', text: 'Please place your suitcase on the scale. It\'s within the weight limit.' },
+      { role: 'You', text: 'What time does boarding start?' },
+      { role: 'Check-in Agent', text: 'Boarding begins at 2:30 PM at Gate 23. Have a safe flight!' },
+    ],
+    tip: '💡 口语要点：window/aisle seat（靠窗/过道座位）、check in luggage（托运行李）、boarding（登机）',
+  },
+  {
+    scene: '👔 工作面试 · Job Interview',
+    lines: [
+      { role: 'Interviewer', text: 'Thank you for coming in today. Tell me a bit about yourself.' },
+      { role: 'You', text: 'I\'ve been working in export sales for three years. I handle overseas clients and manage orders.' },
+      { role: 'Interviewer', text: 'What would you say is your greatest strength?' },
+      { role: 'You', text: 'I\'m very detail-oriented and I have strong communication skills in both Chinese and English.' },
+      { role: 'Interviewer', text: 'Where do you see yourself in five years?' },
+      { role: 'You', text: 'I hope to grow into a senior role and help the company expand into new international markets.' },
+    ],
+    tip: '💡 口语要点：detail-oriented（注重细节）、strength（优势）、expand into（拓展到）、senior role（高级职位）',
+  },
+  {
+    scene: '🏥 看医生 · At the Doctor\'s',
+    lines: [
+      { role: 'Doctor', text: 'What seems to be the problem?' },
+      { role: 'You', text: 'I\'ve had a sore throat and a runny nose for the past two days.' },
+      { role: 'Doctor', text: 'Let me check your temperature... You have a slight fever, 37.8°C.' },
+      { role: 'You', text: 'Should I take any medicine?' },
+      { role: 'Doctor', text: 'I\'ll prescribe some antibiotics. Take them twice a day after meals and get plenty of rest.' },
+      { role: 'You', text: 'Thank you, doctor. How long will it take to recover?' },
+      { role: 'Doctor', text: 'You should feel better in about three to four days. Drink lots of warm water.' },
+    ],
+    tip: '💡 口语要点：sore throat（喉咙痛）、runny nose（流鼻涕）、prescribe（开药）、antibiotics（抗生素）',
+  },
+  {
+    scene: '🍽️ 餐厅点餐 · Ordering at a Restaurant',
+    lines: [
+      { role: 'Waiter', text: 'Good evening! Are you ready to order?' },
+      { role: 'You', text: 'Not quite yet. What would you recommend?' },
+      { role: 'Waiter', text: 'Our grilled salmon is very popular, and the pasta carbonara is also excellent.' },
+      { role: 'You', text: 'I\'ll go with the grilled salmon. Does it come with any sides?' },
+      { role: 'Waiter', text: 'Yes, it comes with roasted vegetables and mashed potatoes.' },
+      { role: 'You', text: 'Sounds perfect. And could I have a glass of white wine as well?' },
+    ],
+    tip: '💡 口语要点：recommend（推荐）、come with sides（附配菜）、roasted vegetables（烤蔬菜）、go with（选择）',
+  },
+  {
+    scene: '📞 商务电话 · Business Phone Call',
+    lines: [
+      { role: 'You', text: 'Hello, this is Wang from ABC Trading. May I speak to Mr. Johnson, please?' },
+      { role: 'Secretary', text: 'I\'m sorry, he\'s in a meeting right now. Can I take a message?' },
+      { role: 'You', text: 'Yes, please. Could you ask him to call me back regarding the shipment schedule?' },
+      { role: 'Secretary', text: 'Of course. Could I have your phone number?' },
+      { role: 'You', text: 'It\'s 138-xxxx-5678. I\'m available after 3 PM today.' },
+      { role: 'Secretary', text: 'Got it. I\'ll make sure he gets the message. Have a nice day!' },
+    ],
+    tip: '💡 口语要点：May I speak to...（请找…接电话）、take a message（留言）、regarding（关于）、shipment（发货）',
+  },
+];
+
+// 英语朗读短文（5-10分钟）
+const SPEAKING_ESSAYS = [
+  {
+    scene: '📖 小短文 · The Power of Small Habits',
+    type: 'essay',
+    lines: [
+      { role: 'Para 1', text: 'Every morning, Sarah wakes up at six o\'clock. She doesn\'t hit the snooze button. Instead, she takes a deep breath, drinks a glass of water, and writes down three things she is grateful for. This simple routine takes less than five minutes, but it has completely transformed her life.', cn: '每天早上，Sarah 六点起床。她不会按下贪睡键。相反，她深吸一口气，喝一杯水，写下三件值得感恩的事。这个简单的习惯不到五分钟，却彻底改变了她的生活。' },
+      { role: 'Para 2', text: 'Two years ago, Sarah was stuck in a job she hated. She felt tired all the time, and her days seemed to blur together. One day, she decided to make one small change: she would wake up thirty minutes earlier and spend that time reading. Just ten pages a day. Nothing more.', cn: '两年前，Sarah 困在一份她讨厌的工作里。她总是疲惫不堪，日子仿佛模糊成一片。有一天，她决定做一个小小的改变：早起三十分钟用来读书。每天只读十页，不多不少。' },
+      { role: 'Para 3', text: 'At first, it was hard. Her body wanted to stay in bed. Her mind wanted to scroll through social media. But she kept going. After three weeks, it became easier. After two months, it became automatic. After six months, she had read twenty books.', cn: '起初很难。身体想赖床，脑子想刷手机。但她坚持了下去。三周后变得容易了，两个月后成了习惯，六个月后她读完了二十本书。' },
+      { role: 'Para 4', text: 'The books gave her new ideas. She started learning about marketing and business. She began writing articles online. People started noticing her work. A year later, she was offered a job at a company she admired. All because of ten pages a day.', cn: '书籍给了她新的想法。她开始学习市场营销和商业知识，在网上写文章。人们开始注意到她的作品。一年后，她收到了心仪公司的工作邀请——一切只因为每天十页书。' },
+      { role: 'Para 5', text: 'The lesson is simple: you don\'t need to change everything at once. Start with something small. A ten-minute walk. A single page of reading. One glass of water in the morning. Small habits, repeated every day, compound into extraordinary results. Your future self will thank you.', cn: '道理很简单：你不需要一下子改变所有事。从小事开始。十分钟的散步，一页书的阅读，早晨的一杯水。小习惯每天重复，终将汇聚成非凡的成果。未来的你会感谢现在的你。' },
+    ],
+    tip: '💡 跟读要点：注意连读如"wakes up at"读作/wakesupa/，"started learning"的吞音。本文约400词，朗读约4-5分钟。',
+  },
+  {
+    scene: '📖 小短文 · The Old Man and the Sea',
+    type: 'essay',
+    lines: [
+      { role: 'Para 1', text: 'He was an old man who fished alone in a small boat on the Gulf Stream. He had gone eighty-four days now without taking a fish. In the first forty days, a boy had been with him. But after forty days without a fish, the boy\'s parents had told him that the old man was now definitely and finally salao, which is the worst form of unlucky.', cn: '他是个老人，独自在湾流中的一条小船上捕鱼。至今已八十四天没有捕到一条鱼。头四十天里，有个男孩陪着他。但四十天没捕到鱼后，男孩的父母说老人肯定是彻底"倒了血霉"——那是最糟糕的厄运。' },
+      { role: 'Para 2', text: 'The boy had gone to another boat, which caught three good fish in the first week. It made the boy sad to see the old man come in each day with his empty boat. He always went down to help him carry the coiled lines, the harpoon, and the sail that was furled around the mast.', cn: '男孩去了另一条船，那条船第一周就捕到三条好鱼。每天看到老人划着空船回来，男孩心里很难过。他总去帮老人搬盘好的钓线、鱼叉和卷在桅杆上的船帆。' },
+      { role: 'Para 3', text: 'The sail was patched with flour sacks. Furled, it looked like the flag of permanent defeat. But the old man was still confident. His eyes were cheerful and undefeated. They were the same color as the sea. Everything about him was old except his eyes.', cn: '船帆上补着面粉袋的补丁。卷起来时像一面永久失败的旗帜。但老人依然自信，他的眼睛愉快而坚定，和大海一样的颜色。他身上的一切都老了，除了那双眼睛。' },
+      { role: 'Para 4', text: '"Tomorrow is going to be a good day," the old man said. "I will go far out, past the great well where the big fish are." The boy nodded. He believed in the old man. "I will bring you some sardines for bait," the boy said. "And maybe a little coffee." The old man smiled.', cn: '"明天会是个好日子，"老人说，"我要去远海，到大鱼聚集的深井那边。"男孩点点头，他相信老人。"我给你带些沙丁鱼做饵，"男孩说，"也许再带点咖啡。"老人笑了。' },
+      { role: 'Para 5', text: 'That night, the old man dreamed of Africa. He dreamed of the long golden beaches and the white beaches, so white they hurt your eyes. He dreamed of the lions on the beach in the evening. He no longer dreamed of storms, nor of women, nor of great fish. He only dreamed of places now, and of the lions on the beach.', cn: '那天夜里，老人梦见了非洲。他梦见长长的金色海滩和白色的沙滩，白得刺眼。他梦见黄昏时分海滩上的狮子。他不再梦见风暴、女人或大鱼了。如今他只梦见那些地方，和海滩上的狮子。' },
+    ],
+    tip: '💡 跟读要点：注意文学性语言的节奏感，如"His eyes were cheerful and undefeated"要读出坚定。本文约380词，朗读约4分钟。',
+  },
+  {
+    scene: '📖 小短文 · A Letter to My Younger Self',
+    type: 'essay',
+    lines: [
+      { role: 'Para 1', text: 'Dear younger me, I know you are worried right now. You are worried about the exam next week, about what your friends think of you, about whether you will ever find your place in this world. I want you to know something: everything is going to be okay. Not perfect, but okay. And that is enough.', cn: '亲爱的年少的我，我知道你现在很焦虑。你在担心下周的考试，担心朋友怎么看你，担心自己能否在这个世界找到位置。我想告诉你：一切都会好起来的。不是完美，但足够好。这就够了。' },
+      { role: 'Para 2', text: 'You don\'t need to have all the answers at eighteen. You don\'t need to know exactly what you want to do for the rest of your life. The people who seem like they have it all figured out? They are just as confused as you are. They are just better at pretending.', cn: '你不需要在十八岁就有所有答案。不需要确切知道余生要做什么。那些看起来什么都想好了的人？他们和你一样迷茫，只是更擅长伪装而已。' },
+      { role: 'Para 3', text: 'The mistakes you are so afraid of making? They will become your greatest teachers. That job you didn\'t get will lead you to a better one. That person who broke your heart will teach you what you truly deserve. Every wrong turn will eventually lead you to the right path.', cn: '你那么害怕犯的错误？它们会成为你最好的老师。没得到的那份工作会引领你走向更好的。让你心碎的人会教会你真正值得什么。每一次错误转弯，终将引你走上对的路。' },
+      { role: 'Para 4', text: 'Please be kinder to yourself. The way you talk to yourself matters more than you know. When you look in the mirror, don\'t just see what is missing. See what is already there. See the kindness in your eyes, the strength in your hands, the resilience in your spirit.', cn: '请对自己温柔一点。你对自己说话的方式比你想象的更重要。照镜子时，别只看缺少什么，看看已经拥有的。看你眼中的善良，手中的力量，灵魂中的韧性。' },
+      { role: 'Para 5', text: 'One last thing: call your parents more often. Tell your friends you love them. Dance in the rain. Eat the cake. Take the trip. Say yes to things that scare you. Life is not a rehearsal. This is the real thing. And you are doing just fine. Love, your future self.', cn: '最后一件事：多给父母打电话，告诉朋友你爱他们。在雨中跳舞，想吃就吃，想去就去。对让你害怕的事说"好"。人生不是彩排，这就是正片。你做得很好。爱你的，未来的自己。' },
+    ],
+    tip: '💡 跟读要点：这是一篇情感类短文，注意语调和停顿。每段之间可以深呼吸一次再继续。本文约350词，朗读约4分钟。',
+  },
+  {
+    scene: '📖 小短文 · The Story of Tea',
+    type: 'essay',
+    lines: [
+      { role: 'Para 1', text: 'According to legend, tea was discovered by accident nearly five thousand years ago. The Chinese Emperor Shen Nong was boiling water under a tree when some leaves fell into his pot. He found the resulting drink refreshing and energizing. This was the beginning of tea.', cn: '相传，茶是近五千年前偶然发现的。中国神农氏在树下烧水时，几片叶子落入了锅中。他发现煮出的饮品清爽提神——这便是茶的起源。' },
+      { role: 'Para 2', text: 'For centuries, tea was used primarily as a medicine in China. Monks drank it to stay awake during long hours of meditation. Traders carried it along the Silk Road to distant lands. By the Tang Dynasty, tea had become an important part of Chinese culture and daily life.', cn: '几个世纪以来，茶在中国主要被用作药物。僧人用它来在漫长冥想中保持清醒。商人们沿着丝绸之路把它带到远方。到唐代时，茶已成为中国文化与日常生活的重要组成部分。' },
+      { role: 'Para 3', text: 'In the sixteenth century, Portuguese traders brought tea to Europe. At first, it was an expensive luxury that only the wealthy could afford. But as trade routes expanded and production increased, tea became more affordable. By the eighteenth century, it was Britain\'s national drink.', cn: '十六世纪，葡萄牙商人将茶带到欧洲。起初它是只有富人才能消费的昂贵奢侈品。但随着贸易路线拓展和产量增加，茶变得平易近人。到十八世纪，茶已成为英国的国民饮品。' },
+      { role: 'Para 4', text: 'Today, tea is the second most consumed beverage in the world, after water. There are thousands of varieties, from delicate white teas to robust black teas, from fragrant jasmine to earthy pu-erh. Each cup tells a story of soil, climate, tradition, and craftsmanship.', cn: '如今，茶是世界上消耗量仅次于水的饮品。从淡雅的白茶到浓郁的红茶，从芳香的茉莉到醇厚的普洱，品种成千上万。每一杯茶都讲述着土壤、气候、传统与匠心的故事。' },
+      { role: 'Para 5', text: 'In China, tea is more than just a drink. It is a philosophy. The tea ceremony teaches patience, mindfulness, and appreciation of simple beauty. When you hold a warm cup of tea in your hands, you are holding thousands of years of history. Every sip connects you to the past.', cn: '在中国，茶不仅是一种饮品，更是一种哲学。茶道教人耐心、专注和对朴素之美的欣赏。当你手捧一杯温热的茶，你捧着的是数千年的历史。每一口都将你与过去相连。' },
+    ],
+    tip: '💡 跟读要点：注意专有名词发音：Shen Nong /ʃen nɔŋ/、pu-erh /pu: eə/。本文约330词，朗读约4分钟。',
+  },
+  {
+    scene: '📖 小短文 · Why the Ocean Is Blue',
+    type: 'essay',
+    lines: [
+      { role: 'Para 1', text: 'Have you ever wondered why the ocean looks blue? It is a question that has fascinated scientists and poets alike for centuries. The answer lies in the way light interacts with water. Sunlight contains all the colors of the rainbow, but water absorbs colors differently.', cn: '你有没有想过为什么大海是蓝色的？这个问题几百年来一直让科学家和诗人心驰神往。答案在于光与水的相互作用。阳光包含了彩虹的所有颜色，但水对不同颜色的吸收方式不同。' },
+      { role: 'Para 2', text: 'When sunlight hits the ocean, water molecules absorb the red, orange, and yellow wavelengths of light. The blue wavelengths, however, are scattered and reflected back to our eyes. This is why the ocean appears blue. The deeper the water, the more blue light is scattered, and the darker the blue becomes.', cn: '阳光照射到海面时，水分子吸收了红色、橙色和黄色的光波。而蓝色光波被散射并反射到我们眼中。这就是海洋呈现蓝色的原因。水越深，散射的蓝光越多，蓝色就越深。' },
+      { role: 'Para 3', text: 'But not all oceans look the same. In tropical regions, the water often appears turquoise or green. This is because of tiny plants called phytoplankton and dissolved organic matter. These substances absorb blue light and reflect green light, changing the color we see.', cn: '但并非所有海洋看起来都一样。在热带地区，海水常呈现绿松石色或绿色。这是因为微小的浮游植物和溶解有机物——这些物质吸收蓝光并反射绿光，改变了我们看到的颜色。' },
+      { role: 'Para 4', text: 'In some places, the ocean can even appear red. The Red Sea, for example, sometimes takes on a reddish hue due to large blooms of a type of algae. In other places, the water looks brown because of sediment carried by rivers. The ocean is a canvas, and nature is the painter.', cn: '有些地方的海水甚至呈现红色。例如红海，有时因某种藻类大量繁殖而呈现红色调。在别处，河流携带的沉积物让海水看起来是棕色的。海洋是一块画布，大自然就是画家。' },
+      { role: 'Para 5', text: 'Next time you stand by the sea, take a moment to appreciate the science behind the beauty. The blue you see is not just a color. It is sunlight traveling millions of kilometers from a star, bouncing through our atmosphere, and dancing with water molecules. It is physics, poetry, and magic all at once.', cn: '下次站在海边时，花一点时间欣赏美丽背后的科学。你看到的蓝色不只是一个颜色——它是阳光从恒星出发旅行数百万公里，穿过大气层，与水分子共舞。它同时是物理学、诗歌和魔法。' },
+    ],
+    tip: '💡 跟读要点：注意科学词汇发音：phytoplankton /ˌfaɪtoʊˈplæŋktən/、wavelength /ˈweɪvleŋθ/。本文约350词，朗读约4分钟。',
+  },
+  {
+    scene: '📖 小短文 · The Bamboo Story',
+    type: 'essay',
+    lines: [
+      { role: 'Para 1', text: 'There is a beautiful lesson hidden in the way bamboo grows. When you plant a bamboo seed, nothing happens for the first year. Nothing in the second year either. Or the third. Or the fourth. You water it, fertilize it, give it sunlight, but there is no visible growth above the ground.', cn: '竹子的生长方式里藏着一堂美丽的课。种下竹子种子后，第一年什么都没有发生。第二年也没有，第三年、第四年都是。你浇水、施肥、给予阳光，但地面上看不到任何生长。' },
+      { role: 'Para 2', text: 'Most people would give up by now. Four years of watering and waiting with nothing to show for it? That seems like a waste of time. But beneath the surface, something extraordinary is happening. The bamboo is growing an extensive root system, strong enough to support what is coming next.', cn: '大多数人这时已经放弃了。四年浇水等待却看不到任何成果？这看起来像浪费时间。但在地面之下，非凡的事情正在发生——竹子正在生长庞大的根系，强大到足以支撑即将到来的一切。' },
+      { role: 'Para 3', text: 'Then, in the fifth year, something miraculous happens. The bamboo shoots up from the ground and grows over eighty feet tall in just six weeks. Eighty feet in six weeks! It didn\'t grow slowly and steadily. It grew all at once, because it had spent four years building the foundation.', cn: '然后，第五年，奇迹发生了。竹子从地面破土而出，在短短六周内长到超过八十英尺高。六周八十英尺！它不是缓慢稳步地生长的，而是一蹴而就——因为它花了四年时间建造根基。' },
+      { role: 'Para 4', text: 'This is how success often works. You put in the effort day after day, month after month, and it seems like nothing is happening. You wonder if you are doing something wrong. You question whether it is worth it. But all the while, you are building roots. You are laying the groundwork.', cn: '成功往往就是这样运作的。你日复一日、月复一月地付出努力，却似乎什么都没发生。你怀疑自己是不是做错了什么，质疑这一切是否值得。但在此过程中，你一直在扎根，一直在打基础。' },
+      { role: 'Para 5', text: 'So if you are in your "bamboo years" right now — working hard without seeing results — don\'t give up. Keep watering. Keep showing up. Keep believing. Your roots are growing deeper every day. And when the time is right, you will rise faster than you ever imagined possible.', cn: '所以，如果你正处于"竹子年"——努力却看不到成果——不要放弃。继续浇水，继续坚持，继续相信。你的根每天都在扎得更深。时机成熟时，你会以超出想象的速度崛起。' },
+    ],
+    tip: '💡 跟读要点：注意情感递进，最后一段要读出鼓舞人心的感觉。本文约340词，朗读约4分钟。',
+  },
+  {
+    scene: '📖 小短文 · A Walk in the Rain',
+    type: 'essay',
+    lines: [
+      { role: 'Para 1', text: 'I love walking in the rain. There is something magical about the sound of raindrops tapping on the leaves, about the smell of wet earth rising from the ground, about the way the world seems to slow down and breathe more deeply when it rains.', cn: '我喜欢在雨中漫步。雨滴敲打树叶的声音、湿润泥土从地面升腾的气息、下雨时整个世界似乎慢下来、呼吸更深沉的样子——这一切都有一种魔力。' },
+      { role: 'Para 2', text: 'Most people run for cover when the rain starts. They open their umbrellas, pull up their hoods, and hurry to the nearest shelter. They see rain as an inconvenience, something to be avoided. But I see it as an invitation. An invitation to slow down. To notice. To feel.', cn: '大多数人下雨时跑去躲雨。他们撑开伞、拉上帽子、匆忙奔向最近的遮蔽处。他们把雨看作一种麻烦、要避开的东西。但我把它看作一份邀请——邀请慢下来，去留意，去感受。' },
+      { role: 'Para 3', text: 'When you walk in the rain, you notice things you would otherwise miss. The way water droplets gather on a spider\'s web like tiny diamonds. The way the gray sky makes the green leaves look even greener. The way your own footsteps sound different on wet pavement.', cn: '在雨中行走时，你会注意到平时忽略的东西。水珠聚集在蜘蛛网上像小钻石的样子。灰色天空衬得绿叶更翠绿的样子。你自己的脚步在湿路面上发出不同声音的样子。' },
+      { role: 'Para 4', text: 'There is a Japanese word that captures this feeling perfectly: "komorebi," which means the sunlight that filters through the leaves of trees. But there is no single word for the beauty of rain. Maybe there doesn\'t need to be. Some things are meant to be felt, not named.', cn: '有一个日语词完美捕捉了这种感觉："木漏れ日"（komorebi），意为穿过树叶缝隙的阳光。但没有一个词专门形容雨的美。也许不需要——有些东西本就是用来感受而非命名的。' },
+      { role: 'Para 5', text: 'So next time it rains, don\'t stay inside. Put on a coat, step outside, and take a walk. Let the rain wash away your worries. Let it remind you that storms pass, that clouds clear, that after every rainfall comes a rainbow. The world is beautiful, even — especially — when it rains.', cn: '所以下次下雨时，别待在屋里。穿上外套，走出去，散个步。让雨水洗去你的烦恼。让它提醒你：暴风雨会过去，乌云会消散，每场雨后都有彩虹。世界是美丽的，即使——尤其是——下雨的时候。' },
+    ],
+    tip: '💡 跟读要点：这是一篇散文风格短文，注意温柔舒缓的语调。komorebi 读作 /ko.mo.re.bi/。本文约330词，朗读约4分钟。',
+  },
+  {
+    scene: '📖 小短文 · Your Time Is Now',
+    type: 'essay',
+    lines: [
+      { role: 'Para 1', text: 'Stop waiting. Stop waiting for the perfect moment, because it will never come. Stop waiting for Monday, for next month, for the new year. Stop waiting until you feel ready, until you have more money, until the conditions are just right. The conditions will never be just right.', cn: '别再等待了。别等那个完美的时刻，因为它永远不会来。别等周一、等下个月、等新年。别等到你感觉准备好了、等到有更多钱、等到条件刚刚好。条件永远不会刚刚好。' },
+      { role: 'Para 2', text: 'The truth is, you are already ready. You have everything you need to take the first step. You don\'t need permission. You don\'t need a sign from the universe. You don\'t need anyone to tell you that you are good enough. You just need to decide. Right now. In this moment.', cn: '事实是，你已经准备好了。你拥有迈出第一步所需的一切。你不需要许可，不需要宇宙给你信号，不需要别人告诉你你够好。你只需要做决定。现在，此刻。' },
+      { role: 'Para 3', text: 'Think about the people you admire most. Were they born successful? No. They started exactly where you are — with doubts, with fears, with an uncertain future. The only difference is that they took action despite their fear. They felt the fear and did it anyway. That is courage.', cn: '想想你最敬佩的人。他们天生就成功吗？不是。他们起步时和你一样——带着怀疑、恐惧和不确定的未来。唯一的区别是他们不顾恐惧采取了行动。他们感受着恐惧，却依然去做了。这就是勇气。' },
+      { role: 'Para 4', text: 'Every expert was once a beginner. Every master was once a student. Every success story started with a single, imperfect step. You don\'t have to be great to start, but you have to start to be great. The journey of a thousand miles begins with a single step, and that step is yours to take.', cn: '每个专家都曾是新手，每个大师都曾是学生，每个成功故事都始于不完美的第一步。你不需要很厉害才能开始，但你需要开始才能变得厉害。千里之行始于足下，而这一步由你来迈。' },
+      { role: 'Para 5', text: 'So what are you waiting for? The world needs your ideas, your talents, your unique perspective. There is only one you in the entire history of the universe, and there will never be another. Your time is not tomorrow. Your time is not next year. Your time is now. Go make it happen.', cn: '你还在等什么？世界需要你的想法、你的才华、你独特的视角。宇宙的整个历史中只有一个你，再也不会有第二个。你的时间不是明天，不是明年，就是现在。去实现它吧。' },
+    ],
+    tip: '💡 跟读要点：这篇是激励短文，用坚定有力的语调朗读。最后一段要读出爆发力。本文约310词，朗读约3-4分钟。',
+  },
+];
+
+function getDailyDialogue() {
+  const d = today();
+  const seed = (parseInt(d.replace(/-/g, '')) + essayOffset) % SPEAKING_ESSAYS.length;
+  return SPEAKING_ESSAYS[seed];
+}
+
+// 计时器
+let speakingTimerInterval = null;
+function getTodaySpeakingMinutes() {
+  const d = today();
+  const records = appData.speaking?.records || {};
+  return records[d] || 0;
+}
+function formatTimer(seconds) {
+  const m = Math.floor(seconds / 60); const s = seconds % 60;
+  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+function startSpeakingTimer() {
+  if (speakingTimerInterval) return;
+  if (!appData.speaking) appData.speaking = { records: {} };
+  if (!appData.speaking.records) appData.speaking.records = {};
+  appData.speaking.timerRunning = true;
+  appData.speaking.timerStart = Date.now();
+  appData.speaking.timerElapsed = 0;
+  saveData(appData);
+  renderSpeakingTimerBtns();
+  speakingTimerInterval = setInterval(() => {
+    appData.speaking.timerElapsed = Math.floor((Date.now() - appData.speaking.timerStart) / 1000);
+    const el = document.getElementById('speakingTimer');
+    if (el) el.textContent = formatTimer(appData.speaking.timerElapsed);
+  }, 1000);
+}
+function stopSpeakingTimer() {
+  if (!speakingTimerInterval) return;
+  clearInterval(speakingTimerInterval); speakingTimerInterval = null;
+  const elapsed = appData.speaking.timerElapsed || 0;
+  const minutes = Math.round(elapsed / 6) / 10; // 精确到0.1分钟
+  if (minutes >= 0.1) {
+    const d = today();
+    if (!appData.speaking.records) appData.speaking.records = {};
+    appData.speaking.records[d] = (appData.speaking.records[d] || 0) + minutes;
+  }
+  appData.speaking.timerRunning = false;
+  appData.speaking.timerStart = null;
+  appData.speaking.timerElapsed = 0;
+  saveData(appData);
+  renderPage('speaking');
+  showToast('🗣️ 练习已记录 +' + minutes.toFixed(1) + '分钟');
+}
+
+// ==================== 生活小知识 ====================
+const LIFETIP_POOL = [
+  { cat: '家居妙招', title: '白醋清洁水垢', body: '水壶里的水垢很难清理？倒入白醋和水的1:1混合液，煮沸后静置30分钟，水垢自动脱落，再用清水冲洗即可光亮如新。', tip: '白醋还能去除微波炉异味，一碗醋水加热3分钟即可。' },
+  { cat: '健康常识', title: '最佳饮水时间表', body: '早起空腹一杯温水唤醒肠胃；上午10点补充水分提神；下午3点缓解疲劳；睡前1小时少量饮水。每天6-8杯，少量多次。', tip: '不要等口渴了再喝水，那时身体已经缺水了。' },
+  { cat: '饮食技巧', title: '煮鸡蛋不破壳秘诀', body: '冷水下锅，加一小勺盐和几滴白醋，水开后转中小火煮8分钟，捞出过冷水。这样煮出来的鸡蛋壳不裂、蛋白嫩滑、蛋黄刚好凝固。', tip: '溏心蛋煮6分钟，全熟蛋煮10分钟。' },
+  { cat: '家居妙招', title: '冰箱除味小技巧', body: '冰箱有异味？放一小碟小苏打粉或几片柠檬皮，能有效吸附异味。活性炭包也是不错的选择，每2个月更换一次。', tip: '茶叶渣晒干后放进冰箱也有同样的除味效果。' },
+  { cat: '饮食技巧', title: '快速解冻肉类的正确方法', body: '提前一晚放冷藏室解冻最佳。紧急时，连包装袋放入冷水中浸泡，每30分钟换水。切记不要用热水，会导致外层变熟、内部仍冻。', tip: '微波炉解冻后应立即烹饪，不可再放回冰箱。' },
+  { cat: '健康常识', title: '缓解颈椎疲劳3分钟操', body: '①低头→仰头，慢速5次；②左转→右转，各保持5秒；③耸肩→放松，10次。每天办公间隙做1-2组，能有效缓解肩颈酸痛。', tip: '手机尽量举到与眼睛平行的高度，减少低头时间。' },
+  { cat: '家居妙招', title: '去除衣服上的油渍', body: '刚沾上的油渍，立刻撒上食盐或玉米淀粉吸油，10分钟后抖掉，再用洗洁精涂抹油渍处搓洗，最后正常洗涤即可。', tip: '陈年油渍可先用婴儿爽身粉覆盖过夜再洗。' },
+  { cat: '饮食技巧', title: '切洋葱不流泪的妙招', body: '把洋葱提前放冰箱冷藏30分钟再切，低温能减缓刺激性气体释放。或者在抽油烟机旁边切，气流会带走刺激物。', tip: '切之前把刀用冷水冲一下也有一定效果。' },
+  { cat: '健康常识', title: '睡前助眠小仪式', body: '睡前一小时关闭电子屏幕，用40℃热水泡脚15分钟，喝一小杯温牛奶。轻轻按摩太阳穴和脚底涌泉穴，帮助身体进入放松状态。', tip: '卧室温度保持在18-22℃最有利于入睡。' },
+  { cat: '家居妙招', title: '衣物防静电妙招', body: '洗衣服时加少量衣物柔顺剂，干燥季节在衣柜挂一条湿毛巾。穿衣服前，用金属衣架在衣服内侧滑几下，静电瞬间消失。', tip: '手上涂一点护手霜再摸衣服也能减少静电。' },
+  { cat: '饮食技巧', title: '米饭更香的煮法', body: '淘米不超过3次保留营养，米水比例1:1.2，浸泡20分钟再煮。加几滴食用油或一小片柠檬，米饭粒粒分明、香气扑鼻。', tip: '剩米饭加少量水用微波炉加热，盖湿纸巾防干硬。' },
+  { cat: '健康常识', title: '办公室久坐提醒', body: '每坐45分钟起身活动5分钟。可以接杯水、去趟洗手间或简单拉伸。久坐不仅伤腰椎，还会增加心血管疾病风险。', tip: '用手机设个45分钟定时器，养成习惯就不容易忘了。' },
+  { cat: '家居妙招', title: '毛巾变硬怎么救', body: '毛巾用久了发硬？放入锅中加水+白醋煮沸10分钟，再用清水冲洗。或者洗衣机里加半杯小苏打和少量白醋洗涤，恢复柔软。', tip: '毛巾每3个月更换一次更卫生。' },
+  { cat: '饮食技巧', title: '水果保鲜延长术', body: '香蕉用保鲜膜包住根部，草莓不清洗直接放保鲜盒垫厨房纸，苹果和土豆放一起可防止土豆发芽。不同水果分开存放效果更好。', tip: '热带水果（香蕉、芒果）不适合放冰箱冷藏。' },
+  { cat: '健康常识', title: '缓解眼睛疲劳小方', body: '遵循20-20-20法则：每20分钟看远处20秒，距离至少20英尺（约6米）。热毛巾敷眼3分钟促进血液循环，眨眼操也能缓解干涩。', tip: '多吃胡萝卜、蓝莓、菠菜等富含维生素A的食物。' },
+];
+
+function getDailyLifetip() {
+  const d = today();
+  const seed = parseInt(d.replace(/-/g, '')) % LIFETIP_POOL.length;
+  return LIFETIP_POOL[seed];
+}
+
+const PLANT_STAGES = [
+  { emoji: '🌰', name: '种子', next: 3 },{ emoji: '🌱', name: '嫩芽', next: 5 },
+  { emoji: '🪴', name: '小苗', next: 7 },{ emoji: '🌿', name: '茂叶', next: 10 },
+  { emoji: '🌳', name: '小树', next: 14 },{ emoji: '🌸', name: '开花', next: 21 },
+  { emoji: '🍀', name: '幸运草', next: 30 },{ emoji: '🌻', name: '向日葵', next: 999 },
+];
+function getPlantInfo() {
+  const stage = Math.min(appData.plant.stage, PLANT_STAGES.length);
+  const s = PLANT_STAGES[stage - 1];
+  const tw = appData.plant.lastWater === today();
+  const cur = tw ? appData.plant.waterCount : 0;
+  return { ...s, stage, todayWatered: tw, waterCount: cur, maxWater: s.next, progress: Math.min(cur / s.next * 100, 100) };
+}
+function waterPlant() {
+  const d = today();
+  if (appData.plant.lastWater !== d) { appData.plant.waterCount = 0; appData.plant.lastWater = d; }
+  appData.plant.waterCount++;
+  const info = getPlantInfo();
+  if (appData.plant.waterCount >= info.maxWater && appData.plant.stage < PLANT_STAGES.length) {
+    appData.plant.stage++; appData.plant.waterCount = 0; appData.plant.streak++;
+    saveData(appData); renderPage('plant'); showToast('🎉 植物升级了！'); return;
+  }
+  saveData(appData); renderPage('plant'); showToast('💧 浇水成功！');
+}
+
+function toggleHabit(id) { const h = appData.habits.find(x => x.id === id); if (h) { h.done = !h.done; saveData(appData); renderPage('habits'); } }
+
+function checkSleep() {
+  const d = today();
+  if (!appData.sleep.records) appData.sleep.records = {};
+  appData.sleep.records[d] = true;
+  let streak = 0; const date = new Date(d);
+  while (appData.sleep.records[date.toISOString().split('T')[0]]) { streak++; date.setDate(date.getDate() - 1); }
+  appData.sleep.streak = streak;
+  saveData(appData); renderPage('sleep'); showToast('🌙 早睡打卡成功！');
+}
+
+function getActiveIdol() { return IDOL_WEIBO[appData.idol.activeMember || 0]; }
+function switchIdolMember(idx) {
+  appData.idol.activeMember = idx;
+  appData.idol.saysIdx = Math.floor(Math.random() * IDOL_WEIBO[idx].says.length);
+  saveData(appData); if (currentPage === 'idol' || currentPage === 'home') renderPage(currentPage);
+}
+
+function checkIdolPopup() {
+  const d = today();
+  if (appData.idol.lastPopup === d) return;
+  const mi = Math.floor(Math.random() * IDOL_WEIBO.length);
+  const m = IDOL_WEIBO[mi], si = Math.floor(Math.random() * m.says.length);
+  const popupAvatar = document.getElementById('popupAvatar');
+  const photoUrl = getMemberPhotoUrl(mi);
+  if (photoUrl) {
+    popupAvatar.className = 'popup-avatar has-photo';
+    popupAvatar.style.backgroundImage = `url('${photoUrl}')`;
+    popupAvatar.textContent = '';
+  } else {
+    popupAvatar.className = 'popup-avatar emoji-mode';
+    popupAvatar.style.backgroundImage = '';
+    popupAvatar.textContent = m.emoji;
+  }
+  // 更新弹窗身体颜色
+  const popupBody = document.getElementById('popupDollBody');
+  if (popupBody) {
+    const colors = ['#4a90b8', '#d4869c', '#c4956a'];
+    popupBody.style.background = `linear-gradient(180deg, ${colors[mi]}, ${colors[mi]}dd)`;
+  }
+  const popupFeet = document.getElementById('popupDollFeet');
+  if (popupFeet) {
+    const footColors = ['#3a7fa8', '#c47088', '#b8855a'];
+    popupFeet.querySelectorAll('span').forEach(s => { s.style.background = footColors[mi]; });
+  }
+  document.getElementById('popupName').textContent = m.name;
+  document.getElementById('popupSays').textContent = '「' + m.says[si] + '」';
+  document.getElementById('idolPopupOverlay').classList.add('show');
+  document.getElementById('popupChatBtn').onclick = () => {
+    document.getElementById('idolPopupOverlay').classList.remove('show');
+    appData.idol.activeMember = mi; appData.idol.saysIdx = si; appData.idol.lastPopup = d;
+    saveData(appData); switchPage('idol');
+  };
+  document.getElementById('popupCloseBtn').onclick = () => {
+    document.getElementById('idolPopupOverlay').classList.remove('show');
+    appData.idol.lastPopup = d; saveData(appData);
+  };
+  document.getElementById('idolPopupOverlay').onclick = function(e) {
+    if (e.target === this) { this.classList.remove('show'); appData.idol.lastPopup = d; saveData(appData); }
+  };
+}
+
+function addWhisper() {
+  const input = document.getElementById('whisperInput');
+  const text = input.value.trim(); if (!text) { showToast('写点什么吧～'); return; }
+  appData.idol.whispers.unshift({ text, date: today(), time: now().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }) });
+  if (appData.idol.whispers.length > 50) appData.idol.whispers = appData.idol.whispers.slice(0, 50);
+  appData.idol.saysIdx = Math.floor(Math.random() * getActiveIdol().says.length);
+  saveData(appData); renderPage('idol'); input.value = ''; showToast('💬 碎碎念已记录');
+}
+function delWhisper(idx) { appData.idol.whispers.splice(idx, 1); saveData(appData); renderPage('idol'); }
+function addMaterial() {
+  const emojis = ['🎤','💃','🌟','📸','💖','🎵','👑','🌈','🦋','✨','🎀','💎','🌺','🍭','🎪'];
+  appData.idol.materials.unshift({ emoji: emojis[Math.floor(Math.random() * emojis.length)], date: today() });
+  if (appData.idol.materials.length > 30) appData.idol.materials = appData.idol.materials.slice(0, 30);
+  saveData(appData); renderPage('idol'); showToast('📸 素材已添加');
+}
+function delMaterial(idx) { appData.idol.materials.splice(idx, 1); saveData(appData); renderPage('idol'); }
+function addIdolQuote() {
+  const input = document.getElementById('idolQuoteInput');
+  const text = input.value.trim(); if (!text) { showToast('请输入喜欢的语录～'); return; }
+  appData.idol.quotes.unshift({ text, date: today() });
+  if (appData.idol.quotes.length > 20) appData.idol.quotes = appData.idol.quotes.slice(0, 20);
+  saveData(appData); renderPage('idol'); input.value = ''; showToast('💖 语录已保存');
+}
+function delIdolQuote(idx) { appData.idol.quotes.splice(idx, 1); saveData(appData); renderPage('idol'); }
+
+const MOODS = ['😊','😌','😐','😢','😤','🥰','😴','💪','🌈','😎'];
+function selectMood(el) { document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected')); el.classList.add('selected'); }
+function saveJournal() {
+  const input = document.getElementById('journalInput');
+  const text = input.value.trim(); if (!text) { showToast('记录点什么吧～'); return; }
+  const d = today();
+  if (!appData.journal.entries) appData.journal.entries = {};
+  const moodEl = document.querySelector('.mood-btn.selected');
+  appData.journal.entries[d] = { text, mood: moodEl?.dataset?.mood || '😊', time: now().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }) };
+  saveData(appData); renderPage('journal'); showToast('📝 心情已记录');
+}
+function delJournal(date) { if (appData.journal.entries) delete appData.journal.entries[date]; saveData(appData); renderPage('journal'); }
+
+// ==================== 早晨唤醒服务 ====================
+const SOLAR_TERMS = [
+  { name: '小寒', month: 1, day: 5 },{ name: '大寒', month: 1, day: 20 },{ name: '立春', month: 2, day: 4 },
+  { name: '雨水', month: 2, day: 19 },{ name: '惊蛰', month: 3, day: 6 },{ name: '春分', month: 3, day: 21 },
+  { name: '清明', month: 4, day: 5 },{ name: '谷雨', month: 4, day: 20 },{ name: '立夏', month: 5, day: 6 },
+  { name: '小满', month: 5, day: 21 },{ name: '芒种', month: 6, day: 6 },{ name: '夏至', month: 6, day: 22 },
+  { name: '小暑', month: 7, day: 7 },{ name: '大暑', month: 7, day: 23 },{ name: '立秋', month: 8, day: 8 },
+  { name: '处暑', month: 8, day: 23 },{ name: '白露', month: 9, day: 8 },{ name: '秋分', month: 9, day: 23 },
+  { name: '寒露', month: 10, day: 8 },{ name: '霜降', month: 10, day: 24 },{ name: '立冬', month: 11, day: 8 },
+  { name: '小雪', month: 11, day: 22 },{ name: '大雪', month: 12, day: 7 },{ name: '冬至', month: 12, day: 22 },
+];
+function getSolarTerm() {
+  const now = new Date(); const m = now.getMonth()+1; const d = now.getDate();
+  for (let i = SOLAR_TERMS.length-1; i >= 0; i--) {
+    const s = SOLAR_TERMS[i];
+    if (m > s.month || (m === s.month && d >= s.day)) return s.name;
+  }
+  return SOLAR_TERMS[SOLAR_TERMS.length-1].name;
+}
+
+const HOROSCOPE_POOL = [
+  '今天你的直觉特别准，相信自己的第六感。感情方面可能会有小惊喜，保持开放的心态。幸运色：紫色。',
+  '今天适合整理和规划，把积压的事情一一处理掉会很有成就感。财运小有起色，注意理性消费。幸运色：蓝色。',
+  '今天能量满满，适合主动出击。工作中可能有新机会出现，抓住它！社交运势佳，多与人交流。幸运色：红色。',
+  '今天需要多一点耐心，事情可能不会按计划进行。但慢下来反而能发现被忽略的细节。幸运色：绿色。',
+  '今天是发挥创意的好日子，灵感会不期而至。感情方面适合表达心意，对方能感受到你的真诚。幸运色：橙色。',
+  '今天适合独处和反思，给自己一些安静的时间。身体可能有些疲惫，注意休息和补充水分。幸运色：白色。',
+  '今天是社交的好日子，老朋友可能突然联系你。沟通运强，适合谈合作或表达想法。幸运色：金色。',
+  '今天可能会遇到一些小挑战，但你有能力应对。保持冷静，问题会在傍晚前解决。幸运色：深蓝。',
+  '今天学习运很强，适合接触新知识或技能。投资方面宜保守，不适合冒险。幸运色：灰色。',
+  '今天是充满惊喜的一天，可能收到好消息。感情运上升，约会或告白都有好结果。幸运色：粉色。',
+  '今天适合处理家庭事务，和家人多沟通。工作上按部就班就好，不需要太激进。幸运色：米色。',
+  '今天行动力很强，适合推进拖延已久的计划。注意说话方式，避免因直率引起误会。幸运色：黑色。',
+  '今天情绪波动可能较大，试着用运动或音乐来调节。晚上适合早点休息，明天会更好。幸运色：淡蓝。',
+  '今天偏财运不错，可能有意外的小收入。感情方面需要多倾听对方，不要急于表达自己。幸运色：银色。',
+  '今天是清理和断舍离的好时机，扔掉不需要的东西会让你心情舒畅。健康方面注意肠胃。幸运色：黄色。',
+];
+function getDailyHoroscope() {
+  const d = today(); const seed = parseInt(d.replace(/-/g, '')) % HOROSCOPE_POOL.length;
+  return HOROSCOPE_POOL[seed];
+}
+
+const TODAY_IN_HISTORY = [
+  { year: '1969', text: '人类首次登月，阿姆斯特朗踏上月球表面' },
+  { year: '1899', text: '海牙和平会议召开，推动国际法发展' },
+  { year: '1946', text: '第一台通用电子计算机ENIAC在宾夕法尼亚大学诞生' },
+  { year: '1911', text: '辛亥革命爆发，推翻了中国两千多年的封建帝制' },
+  { year: '1953', text: '人类首次登顶珠穆朗玛峰' },
+  { year: '1971', text: '中国恢复在联合国的合法席位' },
+  { year: '1989', text: '万维网（World Wide Web）正式诞生' },
+  { year: '2008', text: '北京成功举办第29届夏季奥林匹克运动会' },
+  { year: '1928', text: '青霉素被发现，开启抗生素时代' },
+  { year: '1863', text: '美国总统林肯发表《解放黑人奴隶宣言》' },
+  { year: '1905', text: '爱因斯坦发表狭义相对论' },
+  { year: '1955', text: '迪士尼乐园在美国加州开幕' },
+  { year: '2001', text: '中国正式加入世界贸易组织（WTO）' },
+  { year: '1978', text: '中国实行改革开放政策' },
+  { year: '1886', text: '卡尔·本茨获得第一辆汽车专利' },
+];
+function getTodayInHistory() {
+  const d = today(); const seed = parseInt(d.replace(/-/g, '')) % TODAY_IN_HISTORY.length;
+  return [
+    TODAY_IN_HISTORY[seed],
+    TODAY_IN_HISTORY[(seed+7)%TODAY_IN_HISTORY.length],
+    TODAY_IN_HISTORY[(seed+13)%TODAY_IN_HISTORY.length],
+  ];
+}
+
+async function fetchWeather() {
+  try {
+    const resp = await fetch('https://wttr.in/Lianyungang?format=j1');
+    if (!resp.ok) return null;
+    const data = await resp.json();
+    const cur = data.current_condition[0];
+    return { temp: cur.temp_C, desc: cur.weatherDesc[0].value, humidity: cur.humidity, wind: cur.windspeedKmph, icon: cur.weatherCode };
+  } catch(e) { return null; }
+}
+function weatherEmoji(code) {
+  const map = { 113:'☀️',116:'⛅',119:'☁️',122:'☁️',143:'🌫️',176:'🌦️',179:'🌨️',182:'🌨️',185:'🌨️',200:'⛈️',227:'🌨️',230:'🌨️',248:'🌫️',260:'🌫️',263:'🌧️',266:'🌧️',281:'🌧️',284:'🌧️',293:'🌧️',296:'🌧️',299:'🌧️',302:'🌧️',305:'🌧️',308:'🌧️',311:'🌧️',314:'🌧️',317:'🌧️',320:'🌧️',323:'🌨️',326:'🌨️',329:'🌨️',332:'🌨️',335:'🌨️',338:'🌨️',350:'🌨️',353:'🌧️',356:'🌧️',359:'🌧️',362:'🌨️',365:'🌨️',368:'🌨️',371:'🌨️',374:'🌨️',377:'🌨️',386:'⛈️',389:'⛈️',392:'⛈️',395:'🌨️' };
+  return map[code] || '🌤️';
+}
+
+// ==================== 旅行推荐 ====================
+const TRAVEL_POOL = [
+  { name:'广西·靖西', icon:'🏞️', reason:'"山水小桂林"，喀斯特峰林与碧水相映，游客仅为桂林十分之一。鹅泉晨雾、通灵大峡谷瀑布，原生态静谧之美。', season:'4-9月（丰水期最美）', budget:'¥1500-2500', tip:'住旧州古城民宿约180元/晚，鹅泉清晨薄雾最仙。', img:'https://images.unsplash.com/photo-1533104816931-20fa691ff6ca?w=800&q=80' },
+  { name:'云南·建水', icon:'🏘️', reason:'滇南千年古城，无丽江的商业喧嚣。米轨小火车穿行乡野，朱家花园雕梁画栋，烤豆腐配草芽米线，真正的慢生活。', season:'3-5月/9-11月', budget:'¥1200-2500', tip:'坐一趟建水古城小火车，沿途田园风光绝美。', img:'https://images.unsplash.com/photo-1528164344705-47542687000d?w=800&q=80' },
+  { name:'浙江·松阳', icon:'🌿', reason:'"最后的江南秘境"，百余座古村落散落群山。黄墙黛瓦云雾缭绕，陈家铺悬崖书店面朝云海，治愈系山居时光。', season:'3-6月/9-11月', budget:'¥1500-2800', tip:'推荐住平田村或陈家铺民宿，晨起推窗即云海。', img:'https://images.unsplash.com/photo-1529154036614-a60975f5c760?w=800&q=80' },
+  { name:'甘肃·扎尕那', icon:'🏔️', reason:'甘南秘境，石城藏寨被雪山环抱。晨雾从山谷升起，经幡在风中诵经，夜晚银河横跨天际，徒步者的天堂。', season:'6-9月（草甸花海）', budget:'¥2000-3500', tip:'东哇村观景台看日出，仙女滩徒步往返约3小时。', img:'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80' },
+  { name:'福建·霞浦', icon:'🌅', reason:'中国最美滩涂，光影魔术手。紫菜养殖竿如五线谱，落日熔金洒满海面。摄影师的朝圣地，每一帧都是大片。', season:'4-6月（海带丰收季）', budget:'¥1500-3000', tip:'北岐滩涂日出、小皓海滩日落是经典机位。', img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80' },
+  { name:'贵州·荔波', icon:'💚', reason:'"地球腰带上的绿宝石"，小七孔碧水如翡翠。水上森林漫步、68级瀑布叠落，原始喀斯特森林里的童话世界。', season:'4-10月', budget:'¥1500-2800', tip:'小七孔景区建议从东门进西门出，不走回头路。', img:'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800&q=80' },
+  { name:'安徽·查济', icon:'🎋', reason:'比宏村清净90%的徽派古村，中国最大明清古村落群。青石板路苔痕斑驳，马头墙下炊烟袅袅，写生者的天堂。', season:'3-5月/9-11月', budget:'¥1000-2000', tip:'村里有200+家民宿，淡季100元就能住进百年老宅。', img:'https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=800&q=80' },
+  { name:'内蒙古·阿尔山', icon:'🌲', reason:'中国最小最美火车站所在地。火山天池群、不冻河奇观、白桦林秋色，四季分明各有惊艳。远离人潮的北国秘境。', season:'6-9月（避暑）/9月底-10月（秋色）', budget:'¥2000-4000', tip:'阿尔山火车站是日式建筑，拍照超出片。', img:'https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800&q=80' },
+];
+function getDailyTravel() {
+  const d = today(); const seed = parseInt(d.replace(/-/g, '')) % TRAVEL_POOL.length;
+  return TRAVEL_POOL[seed];
+}
+function addTravelWish() {
+  const t = getDailyTravel();
+  if (!appData.travel) appData.travel = { wishes: [] };
+  if (!appData.travel.wishes) appData.travel.wishes = [];
+  const exists = appData.travel.wishes.find(w => w.name === t.name);
+  if (exists) { showToast('已经在愿望清单里了 ⛺'); return; }
+  appData.travel.wishes.unshift({ name: t.name, icon: t.icon, date: today() });
+  if (appData.travel.wishes.length > 20) appData.travel.wishes = appData.travel.wishes.slice(0,20);
+  saveData(appData); renderPage('travel'); showToast('⛺ 已加入旅行愿望清单');
+}
+function delTravelWish(idx) { appData.travel.wishes.splice(idx,1); saveData(appData); renderPage('travel'); }
+
+// ==================== 灵感记录 ====================
+function addInspireNote() {
+  const input = document.getElementById('inspireInput');
+  const text = input?.value.trim();
+  if (!text) { showToast('请先写下内容 ✍️'); return; }
+  if (!appData.inspire) appData.inspire = { notes: [] };
+  if (!appData.inspire.notes) appData.inspire.notes = [];
+  appData.inspire.notes.unshift({ text, date: today(), time: new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}) });
+  if (appData.inspire.notes.length > 50) appData.inspire.notes = appData.inspire.notes.slice(0,50);
+  saveData(appData); renderPage('inspire'); input.value = ''; showToast('✍️ 灵感已记录');
+}
+function delInspireNote(idx) { appData.inspire.notes.splice(idx,1); saveData(appData); renderPage('inspire'); }
+
+// ==================== 渲染引擎 ====================
+function renderNav() {
+  const container = document.getElementById('navItems');
+  container.innerHTML = navConfig.map(item => {
+    if (item.placeholder && !item.label) return `<div class="nav-item" data-id="${item.id}"><span class="nav-icon" style="opacity:0.3">${item.icon}</span><span class="nav-label" style="opacity:0.3">待添加</span></div>`;
+    const ac = currentPage === item.id ? ' active' : '';
+    const bc = (!checkPageTodayDone(item.id) && item.id !== 'home') ? ' has-badge' : '';
+    return `<div class="nav-item${ac}${bc}" data-id="${item.id}"><span class="nav-icon">${item.icon}</span><span class="nav-label">${item.label}</span></div>`;
+  }).join('');
+  container.querySelectorAll('.nav-item').forEach(el => {
+    el.addEventListener('click', () => { const id = el.dataset.id; if (id.startsWith('ext')) { openNavEditor(); return; } switchPage(id); });
+  });
+  document.getElementById('navAdd').addEventListener('click', openNavEditor);
+  document.getElementById('navEdit').addEventListener('click', openNavEditor);
+}
+function checkPageTodayDone(pageId) {
+  const d = today();
+  switch (pageId) {
+    case 'habits': return appData.habits.every(h => h.done);
+    case 'sleep': return !!appData.sleep.records?.[d];
+    case 'plant': return appData.plant.lastWater === d;
+    case 'journal': return !!appData.journal.entries?.[d];
+    case 'idol': return appData.idol.lastPopup === d;
+    default: return true;
+  }
+}
+function switchPage(pageId) {
+  currentPage = pageId;
+  const ni = navConfig.find(n => n.id === pageId);
+  document.getElementById('pageTitle').textContent = ni?.label || '工作台';
+  document.getElementById('introText').textContent = pageId === 'home' ? INTRO_TEXT : (MODULE_REMARKS[pageId] || '');
+  renderNav(); renderPage(pageId);
+}
+function renderPage(pageId) {
+  const c = document.getElementById('content');
+  switch (pageId) {
+    case 'home': c.innerHTML = renderHomeHTML(); break;
+    case 'wakeup': c.innerHTML = renderWakeupHTML(); break;
+    case 'speaking': c.innerHTML = renderSpeakingHTML(); break;
+    case 'plant': c.innerHTML = renderPlantHTML(); break;
+    case 'idol': c.innerHTML = renderIdolHTML(); break;
+    case 'travel': c.innerHTML = renderTravelHTML(); break;
+    case 'inspire': c.innerHTML = renderInspireHTML(); break;
+    default: c.innerHTML = renderPlaceholderHTML(pageId); break;
+  }
+  bindPageEvents(pageId);
+}
+function bindPageEvents(pageId) {
+  if (pageId === 'plant') { const wb = document.getElementById('waterBtn'); if (wb) wb.onclick = () => { const p = getPlantInfo(); if (p.todayWatered && p.waterCount >= p.maxWater) { showToast('今日浇水已达标 🌱'); return; } waterPlant(); }; }
+  if (pageId === 'idol') {
+    const wi = document.getElementById('whisperInput'); if (wi) wi.onkeydown = (e) => { if (e.key === 'Enter') addWhisper(); };
+    const qi = document.getElementById('idolQuoteInput'); if (qi) qi.onkeydown = (e) => { if (e.key === 'Enter') addIdolQuote(); };
+  }
+  if (pageId === 'inspire') {
+    const ii = document.getElementById('inspireInput'); if (ii) ii.onkeydown = (e) => { if (e.key === 'Enter') addInspireNote(); };
+  }
+  if (pageId === 'wakeup') { loadWeather(); }
+}
+
+function renderHomeHTML() {
+  const p = getPlantInfo();
+  return `<div style="padding:4px 0 8px;"><div style="font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:16px;">${INTRO_TEXT}</div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="home-grid-card" onclick="switchPage('wakeup')"><div style="font-size:24px;margin-bottom:4px;">✨</div><div style="font-size:13px;font-weight:600;">唤醒服务</div><div style="font-size:11px;color:#9ab5a8;margin-top:2px;">天气 · 运势 · 节气</div></div>
+      <div class="home-grid-card" onclick="switchPage('speaking')"><div style="font-size:24px;margin-bottom:4px;">🗣️</div><div style="font-size:13px;font-weight:600;">口语练习</div><div style="font-size:11px;color:#9ab5a8;margin-top:2px;">今日 ${getTodaySpeakingMinutes().toFixed(0)}分钟</div></div>
+      <div class="home-grid-card" onclick="switchPage('plant')"><div style="font-size:24px;margin-bottom:4px;">🌱</div><div style="font-size:13px;font-weight:600;">绿植培育</div><div style="font-size:11px;color:${p.todayWatered?'var(--accent)':'#9ab5a8'};margin-top:2px;">${p.todayWatered?'已浇水':'待浇水'} · ${p.name}</div></div>
+      <div class="home-grid-card" onclick="switchPage('idol')"><div style="font-size:24px;margin-bottom:4px;">🎀</div><div style="font-size:13px;font-weight:600;">爱豆宠物</div><div style="font-size:11px;color:#9ab5a8;margin-top:2px;">${getActiveIdol().name} 在线中</div></div>
+      <div class="home-grid-card" onclick="switchPage('travel')"><div style="font-size:24px;margin-bottom:4px;">⛺</div><div style="font-size:13px;font-weight:600;">旅行推荐</div><div style="font-size:11px;color:#9ab5a8;margin-top:2px;">每日一个目的地</div></div>
+      <div class="home-grid-card" onclick="switchPage('inspire')"><div style="font-size:24px;margin-bottom:4px;">✍️</div><div style="font-size:13px;font-weight:600;">灵感记录</div><div style="font-size:11px;color:#9ab5a8;margin-top:2px;">好词好句随手记</div></div>
+    </div>`;
+}
+
+function renderSpeakingHTML() {
+  const dialogue = getDailyDialogue();
+  const todayMin = getTodaySpeakingMinutes();
+  const records = appData.speaking?.records || {};
+  const isRunning = appData.speaking?.timerRunning;
+  const weekDays = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const ds = d.toISOString().split('T')[0];
+    const min = records[ds] || 0;
+    weekDays.push({ label: ['日','一','二','三','四','五','六'][d.getDay()], min, done: min >= 10 });
+  }
+  return `<div class="module-card speaking-card"><div class="module-header"><div class="module-title-row"><div class="module-icon" style="background:linear-gradient(135deg,#e0f0f8,#d4e8f4);">🗣️</div><span class="module-title">每天10分钟英语口语</span></div><span class="module-status ${todayMin>=10?'status-done':'status-todo'}">${todayMin>=10?'✅ 今日达标':'⏳ 进行中'}</span></div><div class="module-body"><div class="speaking-timer-box"><div class="speaking-timer" id="speakingTimer">${isRunning ? formatTimer(appData.speaking.timerElapsed||0) : formatTimer(Math.floor(todayMin*60))}</div><div class="speaking-today-time">今日已练习 <span>${todayMin.toFixed(1)}</span> 分钟 / 目标10分钟</div><div class="speaking-timer-btns" id="speakingTimerBtns">${renderSpeakingTimerBtns()}</div><div class="speaking-week-stats">${weekDays.map(d=>`<div class="speaking-day-dot${d.done?' done':''}" title="${d.label}: ${d.min.toFixed(0)}分钟">${d.label}</div>`).join('')}</div></div><div class="speaking-dialogue-box"><div class="speaking-dialogue-title">📖 今日英语朗读短文 · 跟读练习</div><div class="speaking-dialogue-scene">${dialogue.scene}</div><div style="font-size:11px;color:#c4b88a;margin-bottom:6px;">👆 点击任意段落即可朗读+跟读 | 读完可换下一篇</div>${dialogue.lines.map((l,i)=>`<div class="speaking-line speaking-line-clickable${l.role==='You'?' speaking-line-you':''}" onclick="speakLine('${encodeURIComponent(l.text).replace(/'/g,'%27')}')"><span class="sp-role">${l.role}</span><div style="flex:1;"><span class="sp-text">${l.text}</span>${l.cn?`<div class="sp-translation">${l.cn}</div>`:''}</div><span class="sp-play">🔊</span></div>`).join('')}<div class="speaking-tip">${dialogue.tip}</div></div><button class="speaking-record-btn" onclick="speakAllLines()">🎧 播放全文（逐段朗读）</button><button class="speaking-record-btn" onclick="nextSpeakingEssay()" style="background:linear-gradient(135deg,#e4f0f8,#d8e8f4);color:var(--accent-blue);">📖 换一篇短文</button><button class="speaking-record-btn" onclick="speakingReadAloud()" style="background:linear-gradient(135deg,#f0e8f4,#e8e0f0);color:#8a6fb8;">🎤 我读完了，标记练习</button><div class="speaking-history"><div class="speaking-history-title">📊 最近练习记录</div>${Object.entries(records).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,5).map(([date,min])=>`<div class="speaking-history-item"><span class="sh-date">${date}</span><span class="sh-minutes">${min.toFixed(1)} 分钟</span></div>`).join('')}${Object.keys(records).length===0?'<div style="font-size:12px;color:#c4d5cc;text-align:center;padding:10px;">还没有练习记录，开始计时练习吧～</div>':''}</div></div><div class="module-remark">${MODULE_REMARKS.speaking}</div></div>`;
+}
+function renderSpeakingTimerBtns() {
+  const isRunning = appData.speaking?.timerRunning;
+  if (isRunning) {
+    return `<button class="speaking-timer-btn stop" onclick="stopSpeakingTimer()">⏹ 停止计时</button>`;
+  }
+  return `<button class="speaking-timer-btn start" onclick="startSpeakingTimer()">▶ 开始练习</button>`;
+}
+// 换一篇短文
+let essayOffset = 0;
+function nextSpeakingEssay() {
+  essayOffset++;
+  renderPage('speaking');
+  showToast('📖 已换下一篇短文');
+}
+function speakingReadAloud() {
+  showToast('🎤 请大声跟读短文内容，练习口语发音！');
+}
+
+// 朗读单句（Web Speech API）
+function speakLine(text) {
+  const txt = decodeURIComponent(text);
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = 'en-US'; u.rate = 0.9; u.pitch = 1.0;
+    window.speechSynthesis.speak(u);
+  } else {
+    showToast('🔊 当前浏览器不支持语音，请手动跟读');
+  }
+}
+
+// 逐句播放完整对话
+function speakAllLines() {
+  const dialogue = getDailyDialogue();
+  if (!('speechSynthesis' in window)) { showToast('🔊 当前浏览器不支持语音播放'); return; }
+  window.speechSynthesis.cancel();
+  dialogue.lines.forEach((l, i) => {
+    const u = new SpeechSynthesisUtterance(l.text);
+    u.lang = 'en-US'; u.rate = 0.85; u.pitch = l.role === 'You' ? 1.1 : 1.0;
+    u.onstart = () => {
+      // 高亮当前句子
+      const lines = document.querySelectorAll('.speaking-line-clickable');
+      lines.forEach((el, idx) => { if (idx === i) el.classList.add('speaking-active'); else el.classList.remove('speaking-active'); });
+    };
+    u.onend = () => {
+      const lines = document.querySelectorAll('.speaking-line-clickable');
+      lines.forEach(el => el.classList.remove('speaking-active'));
+    };
+    window.speechSynthesis.speak(u);
+  });
+  showToast('🎧 正在播放完整对话，请跟着读～');
+}
+function renderWakeupHTML() {
+  const term = getSolarTerm();
+  const horoscope = getDailyHoroscope();
+  const history = getTodayInHistory();
+  return `<div class="module-card wakeup-card"><div class="module-header"><div class="module-title-row"><div class="module-icon" style="background:linear-gradient(135deg,#fef8e4,#f8f0e4);">✨</div><span class="module-title">早晨唤醒服务</span></div><span class="module-status status-done">${today()}</span></div><div class="module-body"><div class="wakeup-weather-row"><div class="wakeup-weather-icon" id="wakeupWeatherIcon">🌤️</div><div class="wakeup-weather-info"><div class="wakeup-weather-city">连云港</div><div class="wakeup-weather-detail" id="wakeupWeatherDetail">正在获取天气...</div></div><div class="wakeup-weather-temp" id="wakeupWeatherTemp">--°</div></div><div class="wakeup-info-grid"><div class="wakeup-info-item"><div class="wi-label">📅 当前节气</div><div class="wi-value">${term}</div></div><div class="wakeup-info-item"><div class="wi-label">🌍 今日农历</div><div class="wi-value" id="lunarDate">加载中...</div></div></div><div class="wakeup-horoscope"><div class="wh-sign">♏ 天蝎座今日运势</div><div class="wh-text">${horoscope}</div></div><div class="wakeup-history"><div style="font-weight:600;font-size:13px;margin-bottom:4px;color:#1a3a4a;">📜 历史上的今天</div>${history.map(h=>`<div class="wh-item"><span class="wh-year">${h.year}年</span>${h.text}</div>`).join('')}</div></div><div class="module-remark">${MODULE_REMARKS.wakeup}</div></div>`;
+}
+function renderLifetipHTML() {
+  const tip = getDailyLifetip();
+  return `<div class="module-card lifetip-card"><div class="module-header"><div class="module-title-row"><div class="module-icon" style="background:linear-gradient(135deg,#fef8e8,#f8f0e4);">💡</div><span class="module-title">每日生活小知识</span></div><span class="module-status status-done">今日更新</span></div><div class="module-body"><div class="lifetip-box"><span class="lifetip-cat">${tip.cat}</span><div class="lifetip-title">${tip.title}</div><div class="lifetip-body">${tip.body}</div><div class="lifetip-tip">💡 ${tip.tip}</div></div></div><div class="module-remark">${MODULE_REMARKS.lifetip}</div></div>`;
+}
+function renderPlantHTML() {
+  const p = getPlantInfo();
+  return `<div class="module-card plant-card"><div class="module-header"><div class="module-title-row"><div class="module-icon" style="background:linear-gradient(135deg,#d4f0e8,#c8e8dc);">🌱</div><span class="module-title">电子绿植培育计划</span></div><span class="module-status ${p.todayWatered?'status-done':'status-todo'}">${p.todayWatered?'已浇水':'待浇水'}</span></div><div class="module-body"><div class="plant-display">${p.emoji}</div><div class="plant-name">${p.name} · 第${p.stage}阶段</div><div class="plant-stage">连续培育 ${appData.plant.streak} 天</div><div class="water-bar"><div class="water-fill" style="width:${p.progress}%"></div></div><div style="font-size:11px;color:#9ab5a8;margin-bottom:6px;">浇水进度 ${p.waterCount}/${p.maxWater}</div><button class="water-btn ${p.todayWatered&&p.waterCount>=p.maxWater?'done':''}" id="waterBtn">${p.todayWatered&&p.waterCount>=p.maxWater?'✅ 今日已达标':'💧 浇水'}</button></div><div class="module-remark">${MODULE_REMARKS.plant}</div></div>`;
+}
+function renderHabitsHTML() {
+  return `<div class="module-card"><div class="module-header"><div class="module-title-row"><div class="module-icon" style="background:linear-gradient(135deg,#e8f0e4,#e4f0ec);">🧘</div><span class="module-title">每日养生小习惯</span></div><span class="module-status ${appData.habits.every(h=>h.done)?'status-done':'status-todo'}">${appData.habits.filter(h=>h.done).length}/${appData.habits.length}</span></div><div class="module-body"><div class="habit-list">${appData.habits.map(h=>`<div class="habit-item" data-habit="${h.id}"><div class="habit-check ${h.done?'checked':''}">✓</div><span class="habit-label ${h.done?'done':''}">${h.label}</span></div>`).join('')}</div></div><div class="module-remark">${MODULE_REMARKS.habits}</div></div>`;
+}
+function renderSleepHTML() {
+  const ts = appData.sleep.records?.[today()];
+  return `<div class="module-card sleep-card"><div class="module-header"><div class="module-title-row"><div class="module-icon" style="background:linear-gradient(135deg,#e4e8f4,#e4ecf4);">🌙</div><span class="module-title">早睡目标打卡</span></div><span class="module-status ${ts?'status-done':'status-todo'}">${ts?'已打卡':'待打卡'}</span></div><div class="module-body"><div class="sleep-time">${appData.sleep.target}</div><div class="sleep-target">目标就寝时间</div><div class="sleep-streak">${Array.from({length:7},(_,i)=>`<div class="streak-dot${i<appData.sleep.streak?' filled':''}"></div>`).join('')}</div><div style="text-align:center;font-size:12px;color:var(--text-secondary);">连续 ${appData.sleep.streak} 天早睡</div><button class="check-btn ${ts?'done':'todo'}" id="sleepCheckBtn">${ts?'✅ 今日已打卡':'🌙 早睡打卡'}</button></div><div class="module-remark">${MODULE_REMARKS.sleep}</div></div>`;
+}
+function renderIdolHTML() {
+  const active = getActiveIdol();
+  const activeIdx = appData.idol.activeMember || 0;
+  return `<div class="module-card idol-card"><div class="module-header"><div class="module-title-row"><div class="module-icon" style="background:linear-gradient(135deg,#fce4ec,#f0e4ec);">🎀</div><span class="module-title">我的电子宠物</span></div><span class="module-status status-done">在线中</span></div><div class="module-body"><div class="idol-display"><div class="idol-trio">${IDOL_WEIBO.map((m,i)=>`<div class="idol-member${i===activeIdx?' active':''}" onclick="switchIdolMember(${i})">${renderMemberAvatar(i,60)}<div class="member-name">${m.name}</div><div class="member-star-line">${m.nameEn} · ${['✨ 闪闪发光的星星','🌟 照亮前行的路','💫 每一刻都耀眼'][i]}</div></div>`).join('')}</div><div class="idol-says-box">「${active.says[appData.idol.saysIdx||0]}」</div><div style="font-size:11px;color:#c4d5cc;">— ${active.name}（${active.nameEn}）—</div></div>
+  <!-- 最新微博动态 -->
+  <div style="font-weight:600;font-size:13px;margin-top:10px;margin-bottom:6px;color:#1a3a4a;">📱 ${active.name} 最新微博</div>
+  <div class="idol-weibo-list">${(active.weibo||[]).map(w=>`<div class="idol-weibo-item"><div class="iwi-header"><span class="iwi-name">${active.name}</span><span class="iwi-date">${w.date}</span><span class="iwi-source">来自 ${w.source}</span></div><div class="iwi-text">${w.text}</div></div>`).join('')}</div>
+  <div style="font-weight:600;font-size:13px;margin-top:14px;margin-bottom:4px;">💬 树洞碎碎念</div><div class="whisper-input-row"><input type="text" id="whisperInput" placeholder="跟${active.name}说句悄悄话吧～" maxlength="100"><button class="btn-sm pink" onclick="addWhisper()">发送</button></div><div class="whisper-list">${appData.idol.whispers.slice(0,8).map((w,i)=>`<div class="whisper-item"><span>${w.text}</span><span style="display:flex;align-items:center;"><span class="w-date">${w.time||''}</span><span class="w-del" onclick="delWhisper(${i})">✕</span></span></div>`).join('')}${appData.idol.whispers.length===0?'<div style="font-size:12px;color:#c4d5cc;text-align:center;padding:10px;">还没有碎碎念，快来跟爱豆聊天吧～</div>':''}</div><div style="font-weight:600;font-size:13px;margin-top:12px;margin-bottom:4px;">📸 舞台截图 / 追星素材</div><div class="material-grid"><div class="material-add" onclick="addMaterial()">＋</div>${appData.idol.materials.slice(0,12).map((m,i)=>`<div class="material-item" onclick="delMaterial(${i})">${m.emoji}<span class="m-del">✕</span></div>`).join('')}</div><div style="font-weight:600;font-size:13px;margin-top:12px;margin-bottom:4px;">💖 喜欢的语录</div><div class="whisper-input-row"><input type="text" id="idolQuoteInput" placeholder="存一句打动你的话～" maxlength="80"><button class="btn-sm pink" onclick="addIdolQuote()">保存</button></div><div class="idol-quotes">${appData.idol.quotes.slice(0,5).map((q,i)=>`<div class="idol-quote-item">「${q.text}」<span style="font-size:10px;color:#c4d5cc;float:right;cursor:pointer;" onclick="delIdolQuote(${i})">✕</span></div>`).join('')}</div></div><div class="module-remark">${MODULE_REMARKS.idol}</div></div>`;
+}
+function renderJournalHTML() {
+  const tj = appData.journal.entries?.[today()];
+  return `<div class="module-card journal-card"><div class="module-header"><div class="module-title-row"><div class="module-icon" style="background:linear-gradient(135deg,#fef8e4,#f8f4e4);">📝</div><span class="module-title">每日碎念日志</span></div><span class="module-status ${tj?'status-done':'status-todo'}">${tj?'今日已记':'待记录'}</span></div><div class="module-body"><div style="font-size:12px;color:var(--text-secondary);margin-bottom:6px;">今日心情</div><div class="journal-mood" id="journalMood">${MOODS.map(m=>`<span class="mood-btn${(tj?.mood===m)?' selected':''}" data-mood="${m}" onclick="selectMood(this)">${m}</span>`).join('')}</div><textarea class="journal-input" id="journalInput" placeholder="无需长篇文字，几句话记录今日感受……">${tj?.text||''}</textarea><button class="check-btn todo" id="journalSaveBtn" style="margin-top:6px;">${tj?'✏️ 更新日志':'📝 保存日志'}</button><div class="journal-history" style="margin-top:12px;"><div style="font-weight:600;font-size:13px;margin-bottom:6px;">📅 最近记录</div>${Object.entries(appData.journal.entries||{}).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,5).map(([date,entry])=>`<div class="journal-entry"><span class="j-mood">${entry.mood}</span><span class="j-date">${date}</span><span class="j-del" onclick="delJournal('${date}')">删除</span><div class="j-text">${entry.text}</div></div>`).join('')}${Object.keys(appData.journal.entries||{}).length===0?'<div style="font-size:12px;color:#c4d5cc;text-align:center;padding:10px;">还没有记录，开始写下你的心情吧～</div>':''}</div></div><div class="module-remark">${MODULE_REMARKS.journal}</div></div>`;
+}
+function renderTravelHTML() {
+  const t = getDailyTravel();
+  const wishes = (appData.travel?.wishes || []);
+  const isWished = wishes.some(w => w.name === t.name);
+  return `<div class="module-card travel-card"><div class="module-header"><div class="module-title-row"><div class="module-icon" style="background:linear-gradient(135deg,#e0f0f8,#d4e8f0);">⛺</div><span class="module-title">旅行目的地推荐</span></div><span class="module-status status-done">每日更新</span></div><div class="module-body"><div class="travel-hero"><img class="th-img" src="${t.img||''}" alt="${t.name}" onerror="this.style.display='none'" loading="lazy"><div class="th-info"><div class="th-icon">${t.icon}</div><div class="th-name">${t.name}</div><div class="th-reason">${t.reason}</div></div></div><div class="travel-detail"><div class="td-item"><div class="td-label">最佳季节</div><div class="td-val">${t.season}</div></div><div class="td-item"><div class="td-label">预算参考</div><div class="td-val">${t.budget}</div></div></div><div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;line-height:1.6;">💡 ${t.tip}</div><button class="travel-wish-btn${isWished?' wished':''}" onclick="addTravelWish()">${isWished?'✅ 已在愿望清单':'❤️ 加入旅行愿望清单'}</button><div class="travel-wish-list"><div style="font-weight:600;font-size:13px;margin-bottom:4px;color:#1a3a4a;">✈️ 我的旅行愿望（${wishes.length}个）</div>${wishes.slice(0,8).map((w,i)=>`<div class="travel-wish-item"><span>${w.icon} ${w.name}</span><span class="tw-del" onclick="delTravelWish(${i})">✕</span></div>`).join('')}${wishes.length===0?'<div style="font-size:12px;color:#c4d5cc;text-align:center;padding:10px;">还没有旅行愿望，开始探索吧～</div>':''}</div></div><div class="module-remark">${MODULE_REMARKS.travel}</div></div>`;
+}
+function renderInspireHTML() {
+  const notes = (appData.inspire?.notes || []);
+  return `<div class="module-card inspire-card"><div class="module-header"><div class="module-title-row"><div class="module-icon" style="background:linear-gradient(135deg,#f0e8f4,#e8e0f4);">✍️</div><span class="module-title">灵感 · 好词好句</span></div><span class="module-status status-done">${notes.length}条</span></div><div class="module-body"><div class="inspire-input-row"><input type="text" id="inspireInput" placeholder="记录灵感、新词汇、好句子..." maxlength="200"><button class="btn-sm primary" onclick="addInspireNote()">保存</button></div><div class="inspire-list">${notes.map((n,i)=>`<div class="inspire-item"><span class="ii-date">${n.date} ${n.time||''}</span><span class="ii-text">${n.text}</span><span class="ii-del" onclick="delInspireNote(${i})">✕</span></div>`).join('')}${notes.length===0?'<div style="font-size:12px;color:#c4d5cc;text-align:center;padding:20px;">✍️ 还没有记录，写下你的第一个灵感吧～</div>':''}</div></div><div class="module-remark">${MODULE_REMARKS.inspire}</div></div>`;
+}
+function renderPlaceholderHTML(pageId) {
+  const nav = navConfig.find(n => n.id === pageId);
+  return `<div class="empty-state"><div class="empty-icon">🚧</div><div class="empty-text">「${nav?.label||'新模块'}」模块建设中</div><div style="font-size:12px;color:#c4d5cc;margin-top:8px;">可在导航编辑中自定义此模块内容</div></div>`;
+}
+
+// ==================== 导航编辑 ====================
+function openNavEditor() { document.getElementById('navEditOverlay').classList.add('show'); renderNavEditor(); }
+function closeNavEditor() { document.getElementById('navEditOverlay').classList.remove('show'); }
+function renderNavEditor() {
+  const list = document.getElementById('navEditList');
+  const items = navConfig.filter(n => !n.placeholder || n.label);
+  list.innerHTML = items.map(item => `<div class="nav-edit-item" data-id="${item.id}"><span class="drag-handle">⋮⋮</span><span class="edit-icon">${item.icon}</span><input class="edit-label" value="${item.label}" ${item.builtin?'readonly style="color:#999;"':''} data-id="${item.id}">${!item.builtin?`<button class="edit-delete" data-id="${item.id}">✕</button>`:'<span style="font-size:11px;color:#c4d5cc;">内置</span>'}</div>`).join('');
+  list.querySelectorAll('.edit-delete').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = btn.dataset.id;
+      showDialog('删除菜单', `确定要删除「${navConfig.find(n=>n.id===id)?.label}」吗？`, () => {
+        navConfig = navConfig.filter(n => n.id !== id); saveNav(navConfig);
+        if (currentPage === id) switchPage('home');
+        renderNavEditor(); renderNav(); if (currentPage === 'home') renderPage('home');
+      });
+    });
+  });
+  list.querySelectorAll('.edit-label').forEach(inp => {
+    inp.addEventListener('change', () => {
+      const item = navConfig.find(n => n.id === inp.dataset.id);
+      if (item && !item.builtin) { item.label = inp.value; item.placeholder = false; }
+    });
+  });
+  const existingIds = navConfig.map(n => n.id);
+  document.getElementById('presetChips').innerHTML = PRESET_MENUS.map(p => {
+    const added = existingIds.includes(p.id);
+    return `<span class="preset-chip${added?' added':''}" onclick="${added?'':'addPresetMenu(\''+p.id+'\')'}" title="${p.desc}">${p.icon} ${p.label}${added?' ✓':''}</span>`;
+  }).join('');
+  document.getElementById('navEditAdd').onclick = () => {
+    navConfig.push({ id: 'custom'+Date.now(), label: '新模块', icon: '📌', builtin: false, placeholder: false });
+    saveNav(navConfig); renderNavEditor(); renderNav();
+  };
+  document.getElementById('navEditSave').onclick = () => {
+    document.querySelectorAll('#navEditList .edit-label').forEach(inp => {
+      const item = navConfig.find(n => n.id === inp.dataset.id);
+      if (item && !item.builtin && inp.value.trim()) { item.label = inp.value.trim(); item.placeholder = false; }
+    });
+    saveNav(navConfig); closeNavEditor(); renderNav();
+    document.getElementById('pageTitle').textContent = navConfig.find(n => n.id === currentPage)?.label || '工作台';
+    renderPage(currentPage); showToast('导航已更新 ✓');
+  };
+  document.getElementById('navEditOverlay').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeNavEditor(); });
+}
+function addPresetMenu(presetId) {
+  const preset = PRESET_MENUS.find(p => p.id === presetId);
+  if (!preset || navConfig.find(n => n.id === presetId)) return;
+  navConfig.push({ id: preset.id, label: preset.label, icon: preset.icon, builtin: false, placeholder: false });
+  saveNav(navConfig); renderNavEditor(); renderNav(); showToast(`已添加「${preset.label}」`);
+}
+
+// ==================== 初始化 ====================
+async function init() {
+  const d = today();
+  if (!appData._lastReset || appData._lastReset !== d) {
+    appData.habits.forEach(h => h.done = false);
+    appData._lastReset = d; saveData(appData);
+  }
+  const builtins = DEFAULT_NAV.filter(n => n.builtin);
+  builtins.forEach(b => { if (!navConfig.find(n => n.id === b.id)) navConfig.push({...b}); });
+  saveNav(navConfig);
+
+  document.getElementById('greeting').textContent = getGreeting();
+  document.getElementById('pageTitle').textContent = '早晨唤醒服务';
+  document.getElementById('introText').textContent = INTRO_TEXT;
+  renderNav(); renderPage('wakeup');
+
+  // 异步加载微博照片
+  refreshAllIdolPhotos().then(() => {
+    if (currentPage === 'idol' || currentPage === 'home') renderPage(currentPage);
+  });
+
+  // 爱豆弹出互动
+  setTimeout(() => { checkIdolPopup(); }, 1200);
+}
+
+// 天气加载函数
+async function loadWeather() {
+  const iconEl = document.getElementById('wakeupWeatherIcon');
+  const detailEl = document.getElementById('wakeupWeatherDetail');
+  const tempEl = document.getElementById('wakeupWeatherTemp');
+  if (!iconEl && !detailEl && !tempEl) return;
+
+  // 显示农历
+  const lunarEl = document.getElementById('lunarDate');
+  if (lunarEl) lunarEl.textContent = getLunarDate();
+  
+  const weather = await fetchWeather();
+  if (weather) {
+    if (iconEl) iconEl.textContent = weatherEmoji(weather.icon);
+    if (detailEl) detailEl.textContent = `${weather.desc} · 湿度${weather.humidity}% · 风速${weather.wind}km/h`;
+    if (tempEl) tempEl.textContent = `${weather.temp}°C`;
+  } else {
+    if (detailEl) detailEl.textContent = '天气信息获取失败，请检查网络';
+    if (tempEl) tempEl.textContent = '--°';
+  }
+}
+
+// 农历计算（1900-2100）
+function getLunarDate() {
+  const lunarInfo = [0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,0x04970,0x0a4b0,0x0b4b5,0x06a50,0x06d40,0x1ab54,0x02b60,0x09570,0x052f2,0x04970,0x06566,0x0d4a0,0x0ea50,0x06e95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,0x0d4a0,0x1d8a6,0x0b550,0x056a0,0x1a5b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0b557,0x06ca0,0x0b550,0x15355,0x04da0,0x0a5b0,0x14573,0x052b0,0x0a9a8,0x0e950,0x06aa0,0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05260,0x0f263,0x0d950,0x05b57,0x056a0,0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b6a0,0x195a6,0x095b0,0x049b0,0x0a974,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0af46,0x0ab60,0x09570,0x04af5,0x04970,0x064b0,0x074a3,0x0ea50,0x06b58,0x055c0,0x0ab60,0x096d5,0x092e0,0x0c960,0x0d954,0x0d4a0,0x0da50,0x07552,0x056a0,0x0abb7,0x025d0,0x092d0,0x0cab5,0x0a950,0x0b4a0,0x0baa4,0x0ad50,0x055d9,0x04ba0,0x0a5b0,0x15176,0x052b0,0x0a930,0x07954,0x06aa0,0x0ad50,0x05b52,0x04b60,0x0a6e6,0x0a4e0,0x0d260,0x0ea65,0x0d530,0x05aa0,0x076a3,0x096d0,0x04afb,0x04ad0,0x0a4d0,0x1d0b6,0x0d250,0x0d520,0x0dd45,0x0b5a0,0x056d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0aa50,0x1b255,0x06d20,0x0ada0,0x14b63];
+  const nStr1 = ['','正','二','三','四','五','六','七','八','九','十','十一','十二'];
+  const nStr2 = ['初','十','廿','卅'];
+  const nStr3 = ['一','二','三','四','五','六','七','八','九','十','冬','腊'];
+  const now = new Date();
+  let year = now.getFullYear(), month = now.getMonth()+1, day = now.getDate();
+  let offset = Math.floor((Date.UTC(year,month-1,day) - Date.UTC(1900,0,31)) / 86400000);
+  let lunarYear, lunarMonth, lunarDay, isLeap = false;
+  for (lunarYear = 1900; lunarYear < 2101 && offset > 0; lunarYear++) offset -= 365 + leapMonthDays(lunarYear);
+  if (offset < 0) { offset += 365 + leapMonthDays(lunarYear-1); lunarYear--; }
+  const leap = leapMonth(lunarYear);
+  for (lunarMonth = 1; lunarMonth < 13 && offset > 0; lunarMonth++) {
+    let mDays;
+    if (leap > 0 && lunarMonth === leap + 1 && !isLeap) { --lunarMonth; isLeap = true; mDays = leapDays(lunarYear); }
+    else { mDays = monthDaysInLunar(lunarYear, lunarMonth); if (isLeap && lunarMonth === leap + 1) isLeap = false; }
+    offset -= mDays;
+  }
+  if (offset === 0 && leap > 0 && lunarMonth === leap + 1) { if (isLeap) isLeap = false; else { isLeap = true; --lunarMonth; } }
+  if (offset < 0) { offset += monthDaysInLunar(lunarYear, isLeap?lunarMonth-1:lunarMonth); --lunarMonth; }
+  lunarDay = offset + 1;
+  const lDayStr = (lunarDay < 11 ? nStr2[0] : lunarDay < 20 ? nStr2[1] : lunarDay < 30 ? nStr2[2] : nStr2[3]) + nStr3[(lunarDay-1) % 10];
+  const lMonthStr = (isLeap ? '闰' : '') + nStr1[lunarMonth] + '月';
+  return lMonthStr + lDayStr;
+  function leapMonth(y) { return lunarInfo[y-1900] & 0xf; }
+  function leapMonthDays(y) { return leapMonth(y) ? (lunarInfo[y-1900] & 0x10000 ? 30 : 29) : 0; }
+  function leapDays(y) { return leapMonth(y) ? (lunarInfo[y-1900] & 0x10000 ? 30 : 29) : 0; }
+  function monthDaysInLunar(y, m) { return lunarInfo[y-1900] & (0x10000 >> m) ? 30 : 29; }
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
